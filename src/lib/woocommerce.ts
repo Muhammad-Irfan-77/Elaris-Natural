@@ -1,5 +1,6 @@
 import { CATEGORIES, COUPONS, PRODUCTS } from "@/data/catalog";
 import { STORE_CONFIG } from "@/lib/format";
+import { readStockOverrides, type StockOverrides } from "@/lib/stock";
 import type {
   Category,
   CreateOrderInput,
@@ -186,6 +187,37 @@ export async function getCategories(): Promise<Category[]> {
   }
 }
 
+function applyStockOverrides(
+  product: Product,
+  overrides: StockOverrides
+): Product {
+  const productOverride = overrides.products[product.id];
+  const variants = product.variants.map((v) => {
+    const varOverride = overrides.variants[v.id];
+    const variantInStock =
+      typeof varOverride === "boolean"
+        ? varOverride
+        : typeof productOverride === "boolean"
+        ? productOverride
+        : v.inStock;
+    return { ...v, inStock: variantInStock };
+  });
+
+  const anyVariantInStock = variants.some((v) => v.inStock);
+  const inStock =
+    typeof productOverride === "boolean"
+      ? productOverride && (variants.length === 0 || anyVariantInStock)
+      : variants.length > 0
+      ? anyVariantInStock
+      : product.inStock;
+
+  return {
+    ...product,
+    inStock,
+    variants,
+  };
+}
+
 export async function getProducts(options?: {
   categorySlug?: string;
   search?: string;
@@ -206,6 +238,9 @@ export async function getProducts(options?: {
       list = PRODUCTS;
     }
   }
+
+  const overrides = await readStockOverrides();
+  list = list.map((p) => applyStockOverrides(p, overrides));
 
   if (
     options?.categorySlug &&
@@ -298,14 +333,18 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
         } catch {
           // ignore review fetch errors
         }
-        return product;
+        const overrides = await readStockOverrides();
+        return applyStockOverrides(product, overrides);
       }
     } catch {
       // fall back to local demo catalog
     }
   }
 
-  return PRODUCTS.find((p) => p.slug === slug) || null;
+  const found = PRODUCTS.find((p) => p.slug === slug);
+  if (!found) return null;
+  const overrides = await readStockOverrides();
+  return applyStockOverrides(found, overrides);
 }
 
 export function validateCoupon(code: string, subtotal: number) {
@@ -468,6 +507,29 @@ export async function markWooCommerceOrderPaid(
         set_paid: true,
         transaction_id: transactionId,
         customer_note: note || undefined,
+      }),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function updateWooCommerceStockStatus(options: {
+  wcProductId: number;
+  wcVariationId?: number;
+  inStock: boolean;
+}): Promise<boolean> {
+  if (!isWooCommerceConfigured()) return false;
+  const endpoint = options.wcVariationId
+    ? `products/${options.wcProductId}/variations/${options.wcVariationId}`
+    : `products/${options.wcProductId}`;
+
+  try {
+    await wcFetch(endpoint, {
+      method: "PUT",
+      body: JSON.stringify({
+        stock_status: options.inStock ? "instock" : "outofstock",
       }),
     });
     return true;

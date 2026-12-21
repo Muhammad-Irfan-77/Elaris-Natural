@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
     name: "Dates",
     description:
       "Madina Ajwa, Saudi Mabroom & Irani Mazafati Khajoor in fresh gift boxes.",
-    image: "/images/products/wild-honey.jpg",
+    image: "/images/products/ajwa-dates.jpg",
     featuredOnHome: true,
   },
   {
@@ -945,7 +945,7 @@ export const PRODUCTS: Product[] = [
       "Rich in potassium, iron & quick natural energy",
     ],
     certifications: ["Fresh Cold-Chain Storage"],
-    images: ["/images/products/wild-honey.jpg"],
+    images: ["/images/products/ajwa-dates.jpg"],
     variants: [
       { id: "maz-500g", label: "500g box", price: 800, regularPrice: 800, inStock: true },
       { id: "maz-1kg", label: "1kg", price: 1600, regularPrice: 1600, inStock: true },
@@ -984,7 +984,7 @@ export const PRODUCTS: Product[] = [
       "Available in 250g, 500g, and 1kg gift boxes",
     ],
     certifications: ["Authentic Saudi Origin"],
-    images: ["/images/products/wild-honey.jpg"],
+    images: ["/images/products/ajwa-dates.jpg"],
     variants: [
       { id: "ajwa-250g", label: "250g", price: 1200, regularPrice: 1200, inStock: true },
       { id: "ajwa-500g", label: "500g", price: 2300, regularPrice: 2300, inStock: true },
@@ -1022,7 +1022,7 @@ export const PRODUCTS: Product[] = [
       "Ideal with Arabic kahwa, milk & gifting",
     ],
     certifications: ["Imported Saudi Premium Grade"],
-    images: ["/images/products/wild-honey.jpg"],
+    images: ["/images/products/ajwa-dates.jpg"],
     variants: [
       { id: "mab-250g", label: "250g", price: 1200, regularPrice: 1200, inStock: true },
       { id: "mab-500g", label: "500g", price: 2400, regularPrice: 2400, inStock: true },
@@ -1175,7 +1175,7 @@ export const PRODUCTS: Product[] = [
       "Fresh, zero sugar coating",
     ],
     certifications: ["Authentic Saudi Origin"],
-    images: ["/images/products/wild-honey.jpg"],
+    images: ["/images/products/ajwa-dates.jpg"],
     variants: [
       { id: "duo-madina", label: "Bundle", price: 4499, regularPrice: 4499, inStock: true },
     ],
@@ -1212,7 +1212,7 @@ export const PRODUCTS: Product[] = [
       "Sealed freshness boxes for long shelf life",
     ],
     certifications: ["Hand-Selected Premium Dates"],
-    images: ["/images/products/wild-honey.jpg"],
+    images: ["/images/products/ajwa-dates.jpg"],
     variants: [
       { id: "duo-3var", label: "Bundle", price: 5199, regularPrice: 5199, inStock: true },
     ],

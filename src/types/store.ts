@@ -6,6 +6,7 @@ export interface ProductVariant {
   regularPrice: number;
   inStock: boolean;
   badgeText?: string;
+  image?: string;
 }
 
 export interface ProductReview {

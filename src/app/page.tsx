@@ -230,9 +230,15 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {honeyAndGhee.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {honeyAndGhee.flatMap((product) =>
+            product.variants.map((variant) => (
+              <ProductCard
+                key={`${product.id}-${variant.id}`}
+                product={product}
+                variant={variant}
+              />
+            ))
+          )}
         </div>
       </section>
 
@@ -255,9 +261,15 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {dryFruitsAndDates.slice(0, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {dryFruitsAndDates.flatMap((product) =>
+            product.variants.map((variant) => (
+              <ProductCard
+                key={`${product.id}-${variant.id}`}
+                product={product}
+                variant={variant}
+              />
+            ))
+          )}
         </div>
       </section>
 
@@ -280,9 +292,15 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {organicAndSeeds.slice(0, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {organicAndSeeds.flatMap((product) =>
+            product.variants.map((variant) => (
+              <ProductCard
+                key={`${product.id}-${variant.id}`}
+                product={product}
+                variant={variant}
+              />
+            ))
+          )}
         </div>
       </section>
 
@@ -307,9 +325,15 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {packagesAndDeals.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {packagesAndDeals.flatMap((product) =>
+                product.variants.map((variant) => (
+                  <ProductCard
+                    key={`${product.id}-${variant.id}`}
+                    product={product}
+                    variant={variant}
+                  />
+                ))
+              )}
             </div>
           </div>
         </section>

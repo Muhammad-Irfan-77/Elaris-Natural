@@ -7,10 +7,12 @@ export const dynamic = "force-dynamic";
 
 export default async function ProductPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ variant?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const [product, allProducts] = await Promise.all([
     getProductBySlug(slug),
     getProducts(),
@@ -22,5 +24,11 @@ export default async function ProductPage({
 
   const related = allProducts.filter((p) => p.slug !== product.slug);
 
-  return <ProductDetailClient product={product} relatedProducts={related} />;
+  return (
+    <ProductDetailClient
+      product={product}
+      relatedProducts={related}
+      initialVariantId={query.variant}
+    />
+  );
 }

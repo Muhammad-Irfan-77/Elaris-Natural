@@ -15,7 +15,7 @@ import {
   Star,
   Truck,
 } from "lucide-react";
-import { ProductCard } from "@/components/ProductCard";
+import { getVariantScaleClass, ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/context/StoreContext";
 import {
   buildWhatsAppOrderUrl,
@@ -27,16 +27,27 @@ import type { Product, ProductReview } from "@/types/store";
 export function ProductDetailClient({
   product,
   relatedProducts,
+  initialVariantId,
 }: {
   product: Product;
   relatedProducts: Product[];
+  initialVariantId?: string;
 }) {
   const router = useRouter();
   const { addToCart, toggleWishlist, wishlist, trackRecentlyViewed } =
     useStore();
 
-  const [selectedImage, setSelectedImage] = useState(product.images[0]);
-  const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
+  const initialVariant =
+    (initialVariantId
+      ? product.variants.find((v) => v.id === initialVariantId)
+      : undefined) ||
+    product.variants.find((v) => v.inStock) ||
+    product.variants[0];
+
+  const [selectedVariant, setSelectedVariant] = useState(initialVariant);
+  const [selectedImage, setSelectedImage] = useState(
+    initialVariant?.image || product.images[0]
+  );
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<
     "description" | "certifications" | "reviews"
@@ -57,7 +68,12 @@ export function ProductDetailClient({
   const isWished = wishlist.includes(product.id);
   const currentPrice = selectedVariant?.price ?? product.price;
   const currentRegular = selectedVariant?.regularPrice ?? product.regularPrice;
+  const isCurrentInStock =
+    product.inStock && (selectedVariant?.inStock ?? true);
   const discount = calcDiscountPercent(currentRegular, currentPrice);
+  const scaleClass = selectedVariant
+    ? getVariantScaleClass(selectedVariant.label)
+    : "";
 
   const whatsappMessage = `Assalam-o-Alaikum! I want to order:\n*${product.title}*\nPack: ${selectedVariant?.label}\nQuantity: ${quantity}\nPrice: ${formatPKR(currentPrice * quantity)}`;
   const whatsappUrl = buildWhatsAppOrderUrl(whatsappMessage);
@@ -119,17 +135,35 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Gallery */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="aspect-square rounded-xl overflow-hidden border border-brand-border bg-brand-surface relative">
+          <div className="aspect-square rounded-2xl overflow-hidden border border-brand-border bg-brand-emerald-dark/5 relative">
             <img
               src={selectedImage}
-              alt={product.title}
-              className="w-full h-full object-cover"
+              alt={`${product.title}${
+                selectedVariant ? ` — ${selectedVariant.label}` : ""
+              }`}
+              className={`w-full h-full object-cover transition-transform duration-300 ${scaleClass}`}
             />
-            {discount > 0 && (
-              <span className="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-2.5 py-1 rounded">
-                Save {discount}%
-              </span>
-            )}
+            <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+              {isCurrentInStock ? (
+                <span className="bg-brand-emerald text-brand-gold-light border border-brand-gold/50 text-xs font-bold px-3 py-1 rounded-full">
+                  In Stock
+                </span>
+              ) : (
+                <span className="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Out of Stock
+                </span>
+              )}
+              {discount > 0 && isCurrentInStock && (
+                <span className="bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Save {discount}%
+                </span>
+              )}
+              {selectedVariant && (
+                <span className="bg-brand-gold text-brand-emerald-dark text-xs font-extrabold px-3 py-1 rounded-full">
+                  {selectedVariant.label}
+                </span>
+              )}
+            </div>
           </div>
           {product.images.length > 1 && (
             <div className="flex gap-3">
@@ -213,19 +247,32 @@ export function ProductDetailClient({
             <div className="flex flex-wrap gap-2.5">
               {product.variants.map((variant) => {
                 const active = selectedVariant?.id === variant.id;
+                const vInStock = product.inStock && variant.inStock;
                 return (
                   <button
                     key={variant.id}
                     type="button"
-                    onClick={() => setSelectedVariant(variant)}
+                    onClick={() => {
+                      setSelectedVariant(variant);
+                      if (variant.image) {
+                        setSelectedImage(variant.image);
+                      } else {
+                        setSelectedImage(product.images[0]);
+                      }
+                    }}
                     className={`px-4 py-2.5 rounded-md border text-xs font-semibold transition relative ${
                       active
                         ? "border-brand-emerald bg-brand-emerald text-brand-cream"
                         : "border-brand-border bg-white text-brand-ink hover:border-brand-emerald"
-                    }`}
+                    } ${!vInStock ? "opacity-65" : ""}`}
                   >
                     {variant.label} — {formatPKR(variant.price)}
-                    {variant.badgeText && (
+                    {!vInStock && (
+                      <span className="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-red-600 text-white font-bold">
+                        Out of Stock
+                      </span>
+                    )}
+                    {vInStock && variant.badgeText && (
                       <span className="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-brand-gold text-brand-emerald-dark font-bold">
                         {variant.badgeText}
                       </span>
@@ -242,18 +289,20 @@ export function ProductDetailClient({
               <div className="inline-flex items-center border border-brand-border rounded-md">
                 <button
                   type="button"
+                  disabled={!isCurrentInStock}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="p-3 hover:bg-brand-surface"
+                  className="p-3 hover:bg-brand-surface disabled:opacity-40"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
                 <span className="px-4 text-sm font-bold">{quantity}</span>
                 <button
                   type="button"
+                  disabled={!isCurrentInStock}
                   onClick={() => setQuantity((q) => q + 1)}
                   aria-label="Increase quantity"
-                  className="p-3 hover:bg-brand-surface"
+                  className="p-3 hover:bg-brand-surface disabled:opacity-40"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -261,11 +310,12 @@ export function ProductDetailClient({
 
               <button
                 type="button"
+                disabled={!isCurrentInStock}
                 onClick={() => addToCart(product, selectedVariant, quantity)}
-                className="flex-1 py-3.5 px-5 rounded-md bg-brand-emerald hover:bg-brand-emerald-dark text-brand-cream font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
+                className="flex-1 py-3.5 px-5 rounded-md bg-brand-emerald hover:bg-brand-emerald-dark disabled:bg-gray-300 disabled:text-gray-600 text-brand-cream font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
               >
                 <ShoppingCart className="w-4 h-4" />
-                Add to Cart
+                {isCurrentInStock ? "Add to Cart" : "Out of Stock"}
               </button>
 
               <button
@@ -285,10 +335,11 @@ export function ProductDetailClient({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
+                disabled={!isCurrentInStock}
                 onClick={handleBuyNow}
-                className="py-3.5 px-5 rounded-md bg-brand-ink hover:bg-black text-white font-bold text-xs uppercase tracking-wider transition"
+                className="py-3.5 px-5 rounded-md bg-brand-ink hover:bg-black disabled:bg-gray-300 disabled:text-gray-600 text-white font-bold text-xs uppercase tracking-wider transition"
               >
-                Buy It Now (COD / Card)
+                {isCurrentInStock ? "Buy It Now (COD / Card)" : "Currently Out of Stock"}
               </button>
 
               <a

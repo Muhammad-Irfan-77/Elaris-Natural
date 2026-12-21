@@ -110,6 +110,11 @@ export function Footer() {
                   Privacy Policy &amp; Terms
                 </Link>
               </li>
+              <li>
+                <Link href="/admin" className="hover:text-brand-gold-light transition">
+                  Owner Inventory Login
+                </Link>
+              </li>
             </ul>
           </div>
 
