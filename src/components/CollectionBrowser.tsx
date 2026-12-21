@@ -127,7 +127,7 @@ export function CollectionBrowser({
               </div>
               <input
                 type="range"
-                min={300}
+                min={250}
                 max={maxCatalogPrice}
                 step={50}
                 value={maxPrice}
@@ -135,7 +135,7 @@ export function CollectionBrowser({
                 className="w-full accent-brand-emerald cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-brand-muted mt-1">
-                <span>Rs.300</span>
+                <span>Rs.250</span>
                 <span>{formatPKRCompact(maxCatalogPrice)}</span>
               </div>
             </div>

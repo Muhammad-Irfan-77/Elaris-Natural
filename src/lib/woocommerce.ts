@@ -210,8 +210,7 @@ export async function getProducts(options?: {
   if (
     options?.categorySlug &&
     options.categorySlug !== "all" &&
-    options.categorySlug !== "all-products" &&
-    options.categorySlug !== "organic-food"
+    options.categorySlug !== "all-products"
   ) {
     const cat = options.categorySlug;
     list = list.filter(
@@ -224,9 +223,11 @@ export async function getProducts(options?: {
     list = list.filter(
       (p) =>
         p.title.toLowerCase().includes(q) ||
-        (p.urduTitle || "").includes(q) ||
+        (p.urduTitle || "").toLowerCase().includes(q) ||
         p.categoryName.toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q)
+        p.shortDescription.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
     );
   }
 

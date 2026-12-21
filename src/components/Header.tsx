@@ -17,14 +17,15 @@ import type { Product } from "@/types/store";
 
 const NAV_LINKS = [
   { label: "All Products", href: "/collections/all" },
-  { label: "Pure Honey", href: "/collections/honey" },
+  { label: "Honey", href: "/collections/honey" },
   { label: "Desi Ghee", href: "/collections/desi-ghee" },
-  { label: "Brown Sugar", href: "/collections/brown-sugar" },
-  { label: "Organic Gur", href: "/collections/gur" },
-  { label: "Combo Deals", href: "/collections/deals" },
+  { label: "Dry Fruits", href: "/collections/dry-fruits" },
+  { label: "Dates", href: "/collections/dates" },
+  { label: "Seeds", href: "/collections/seeds" },
+  { label: "Organic Foods", href: "/collections/organic-foods" },
+  { label: "Family Packages", href: "/collections/family-packages" },
+  { label: "Duo Plan", href: "/collections/duo-plan" },
   { label: "Wholesale", href: "/pages/wholesale" },
-  { label: "Purity Guide", href: "/blogs" },
-  { label: "Track Order", href: "/pages/track-order" },
 ];
 
 export function Header() {
@@ -116,7 +117,7 @@ export function Header() {
                     setQuery(e.target.value);
                     setSearchOpen(true);
                   }}
-                  placeholder="Search Karak Sidr Honey, Desi Ghee, Brown Sugar, Gur..."
+                  placeholder="Search Honey, Desi Ghee, Dry Fruits, Dates, Seeds, Shakkar..."
                   className="w-full h-11 pl-4 pr-11 text-sm bg-brand-ivory border border-brand-border rounded-full focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 transition"
                 />
                 <Search className="w-4 h-4 text-brand-emerald absolute right-4 top-1/2 -translate-y-1/2" />
@@ -234,7 +235,7 @@ export function Header() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Honey, Desi Ghee, Brown Sugar, Gur..."
+                placeholder="Search Honey, Ghee, Dry Fruits, Dates, Seeds..."
                 className="w-full h-10 px-4 text-sm bg-brand-ivory border border-brand-gold/50 rounded-full focus:outline-none focus:border-brand-emerald"
               />
               {query.trim().length > 0 && results.length > 0 && (

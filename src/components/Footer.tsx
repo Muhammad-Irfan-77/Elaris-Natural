@@ -26,9 +26,9 @@ export function Footer() {
               />
             </Link>
             <p className="text-xs leading-relaxed text-brand-cream/85">
-              100% pure, unadulterated Karak Sidr Honey, Bilona Desi Ghee,
-              unrefined Brown Sugar (Shakkar), and chemical-free Organic Gur
-              delivered safely across Pakistan.
+              100% pure Honey, Bilona Desi Ghee, Dry Fruits, Madina Dates, Seeds,
+              Organic Foods (Shakkar, Gurr, Chakki Atta, Cold-Pressed Oils), and
+              Family Gift Hampers delivered safely across Pakistan.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/collections/honey" className="hover:text-brand-gold-light transition">
-                  Pure Honey (Karak Sidr &amp; Acacia)
+                  Honey (Sidr, Acacia, Robinia, Nuts)
                 </Link>
               </li>
               <li>
@@ -53,18 +53,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/collections/brown-sugar" className="hover:text-brand-gold-light transition">
-                  Organic Brown Sugar (Shakkar)
+                <Link href="/collections/dry-fruits" className="hover:text-brand-gold-light transition">
+                  Dry Fruits (Badam, Akhrot, Kaju, Pista)
                 </Link>
               </li>
               <li>
-                <Link href="/collections/gur" className="hover:text-brand-gold-light transition">
-                  Chemical-Free Organic Gur
+                <Link href="/collections/dates" className="hover:text-brand-gold-light transition">
+                  Dates (Ajwa, Mabroom &amp; Mazafati)
                 </Link>
               </li>
               <li>
-                <Link href="/collections/deals" className="hover:text-brand-gold-light transition">
-                  Family Combo Deals
+                <Link href="/collections/organic-foods" className="hover:text-brand-gold-light transition">
+                  Organic Foods &amp; Seeds
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/family-packages" className="hover:text-brand-gold-light transition">
+                  Family Packages &amp; Duo Plan
                 </Link>
               </li>
             </ul>

@@ -23,16 +23,19 @@ export default async function HomePage() {
     getProducts(),
   ]);
 
-  const mainCategories = categories.filter((c) =>
-    ["honey", "desi-ghee", "brown-sugar", "gur"].includes(c.slug)
-  );
+  const mainCategories = categories;
   const honeyAndGhee = allProducts.filter(
     (p) => p.categorySlug === "honey" || p.categorySlug === "desi-ghee"
   );
-  const sugarAndGur = allProducts.filter(
-    (p) => p.categorySlug === "brown-sugar" || p.categorySlug === "gur"
+  const dryFruitsAndDates = allProducts.filter(
+    (p) => p.categorySlug === "dry-fruits" || p.categorySlug === "dates"
   );
-  const comboDeals = allProducts.filter((p) => p.categorySlug === "deals");
+  const organicAndSeeds = allProducts.filter(
+    (p) => p.categorySlug === "organic-foods" || p.categorySlug === "seeds"
+  );
+  const packagesAndDeals = allProducts.filter(
+    (p) => p.categorySlug === "family-packages" || p.categorySlug === "duo-plan"
+  );
 
   const whatsappUrl = buildWhatsAppOrderUrl(
     `Assalam-o-Alaikum ${STORE_CONFIG.name}! I would like to place an order.`
@@ -78,8 +81,8 @@ export default async function HomePage() {
               className="text-sm sm:text-base text-brand-emerald-dark/90 leading-relaxed font-medium"
               style={{ textShadow: "0 1px 12px rgba(255, 255, 255, 0.9)" }}
             >
-              Small-batch Bilona Desi Ghee, Karak Sidr Honey, Organic Brown
-              Sugar &amp; Chemical-Free Gur.
+              Small-batch Honey, Bilona Desi Ghee, Dry Fruits, Madina Dates,
+              Seeds &amp; Organic Pantry Essentials.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -155,13 +158,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4 Core Categories */}
+      {/* 8 Store Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark flex items-center gap-1.5">
               <Leaf className="w-3.5 h-3.5 text-brand-green" />
-              Our 4 Core Essentials
+              Pure Pakistani Pantry
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-1">
               Shop By Category
@@ -176,7 +179,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {mainCategories.map((cat) => (
             <Link
               key={cat.slug}
@@ -191,15 +194,15 @@ export default async function HomePage() {
                 />
               </div>
               <div className="p-4 border-t border-brand-border/70">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-bold text-lg text-brand-emerald group-hover:text-brand-gold-dark transition">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-serif font-bold text-sm sm:text-lg text-brand-emerald group-hover:text-brand-gold-dark transition">
                     {cat.name}
                   </h3>
-                  <span className="px-2.5 py-1 rounded-full bg-brand-surface border border-brand-gold/40 text-[11px] font-bold text-brand-emerald group-hover:bg-brand-emerald group-hover:text-brand-gold-light transition">
+                  <span className="px-2.5 py-1 rounded-full bg-brand-surface border border-brand-gold/40 text-[10px] sm:text-[11px] font-bold text-brand-emerald group-hover:bg-brand-emerald group-hover:text-brand-gold-light transition shrink-0">
                     Shop &rarr;
                   </span>
                 </div>
-                <p className="text-xs text-brand-muted mt-1.5 line-clamp-2">
+                <p className="text-xs text-brand-muted mt-1.5 line-clamp-2 hidden sm:block">
                   {cat.description}
                 </p>
               </div>
@@ -213,7 +216,7 @@ export default async function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Raw Honey &amp; Traditional Bilona Ghee
+              Sidr, Acacia, Robinia, Nuts Honey &amp; Bilona Ghee
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
               Pure Honey &amp; Desi Ghee
@@ -233,53 +236,78 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Brown Sugar & Organic Gur Grid */}
+      {/* Dry Fruits & Dates Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Chemical-Free Cane Sweeteners
+              Badam, Akhrot, Kaju, Irani Pista &amp; Saudi Dates
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
-              Brown Sugar &amp; Organic Gur
+              Dry Fruits &amp; Premium Dates
             </h2>
           </div>
           <Link
-            href="/collections/gur"
+            href="/collections/dry-fruits"
             className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
           >
             View All &rarr;
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {sugarAndGur.map((product) => (
+          {dryFruitsAndDates.slice(0, 8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      {/* Combo Deals */}
-      {comboDeals.length > 0 && (
+      {/* Organic Foods & Seeds Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
+              Shakkar, Gurr, Chakki Atta, Pure Oils &amp; Superfood Seeds
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
+              Organic Foods &amp; Seeds
+            </h2>
+          </div>
+          <Link
+            href="/collections/organic-foods"
+            className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
+          >
+            View All &rarr;
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {organicAndSeeds.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Family Packages & Duo Plans */}
+      {packagesAndDeals.length > 0 && (
         <section className="bg-brand-surface border-y border-brand-gold/30 py-14 my-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex items-end justify-between mb-7">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-                  Save On Family Bundles
+                  Curated Gift Boxes &amp; Value Hampers
                 </p>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
-                  Combo Deals
+                  Family Packages &amp; Duo Plans
                 </h2>
               </div>
               <Link
-                href="/collections/deals"
+                href="/collections/family-packages"
                 className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark"
               >
-                All Deals &rarr;
+                All Packages &rarr;
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {comboDeals.map((product) => (
+              {packagesAndDeals.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
