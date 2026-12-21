@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fdfaf2;
+  color: #1c2419;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f8df96 0%, #d4a024 50%, #f3d078 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #ecc968 0%, #d4a024 55%, #b88412 100%);
+  color: #0a240d;
+  box-shadow: 0 8px 24px -6px rgba(212, 160, 36, 0.55);
+}
+
+.gold-btn:hover {
+  background: linear-gradient(135deg, #f5d882 0%, #dfa92a 55%, #c58f17 100%);
+}
+
+.honeycomb-overlay {
+  position: relative;
+}
+
+.honeycomb-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212, 160, 36, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(76, 140, 32, 0.22) 0%, transparent 55%);
+}
