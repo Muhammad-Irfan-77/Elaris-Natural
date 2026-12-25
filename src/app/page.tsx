@@ -1,16 +1,16 @@
 import React from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   Leaf,
-  MessageCircle,
   RotateCcw,
   ShieldCheck,
   Star,
   Truck,
 } from "lucide-react";
+import { CinematicScrollHero } from "@/components/CinematicScrollHero";
 import { ProductCard } from "@/components/ProductCard";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { HONEY_STORY_IMAGE } from "@/data/catalog";
 import { buildWhatsAppOrderUrl, STORE_CONFIG } from "@/lib/format";
 import { getCategories, getProducts } from "@/lib/woocommerce";
@@ -43,80 +43,8 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Panoramic Outdoor Farm-to-Table Hero Banner */}
-      <section className="relative overflow-hidden bg-brand-ivory border-b-4 border-brand-gold">
-        {/* Desktop Full-Bleed Panoramic Image (visible behind text too!) */}
-        <div className="hidden md:block absolute inset-0">
-          <img
-            src="/images/elaris-hero-banner.jpg"
-            alt="Elaris Naturals — Pure Cow Desi Ghee, Karak Sidr Honey, Brown Sugar & Organic Gur"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(253,250,242,0.52) 0%, rgba(253,250,242,0.28) 36%, rgba(253,250,242,0.05) 54%, rgba(253,250,242,0) 70%)",
-            }}
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-24 lg:py-28 relative z-10">
-          <div className="max-w-md space-y-5">
-            <p className="text-[11px] font-bold tracking-[0.26em] uppercase text-brand-emerald">
-              Elaris Naturals • Pakistan
-            </p>
-
-            <h1
-              className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] text-brand-emerald-dark"
-              style={{ textShadow: "0 2px 18px rgba(255, 255, 255, 0.9)" }}
-            >
-              Honest Purity{" "}
-              <span className="block text-brand-gold-dark">
-                for Your Table
-              </span>
-            </h1>
-
-            <p
-              className="text-sm sm:text-base text-brand-emerald-dark/90 leading-relaxed font-medium"
-              style={{ textShadow: "0 1px 12px rgba(255, 255, 255, 0.9)" }}
-            >
-              Small-batch Honey, Bilona Desi Ghee, Dry Fruits, Madina Dates,
-              Seeds &amp; Organic Pantry Essentials.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/collections/all"
-                className="inline-flex items-center gap-2 bg-brand-emerald hover:bg-brand-emerald-dark text-brand-cream border border-brand-gold/70 font-bold text-xs sm:text-sm uppercase tracking-wider px-7 py-3.5 rounded-full shadow-lg transition"
-              >
-                Shop Now
-                <ArrowRight className="w-4 h-4 text-brand-gold-light" />
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/90 hover:bg-white border-2 border-brand-emerald text-brand-emerald font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md transition"
-              >
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                WhatsApp Order
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Full Image View (shows all 4 products clearly without cropping) */}
-        <div className="md:hidden px-4 pb-6">
-          <div className="rounded-2xl overflow-hidden border-2 border-brand-gold/60 shadow-lg">
-            <img
-              src="/images/elaris-hero-banner.jpg"
-              alt="Elaris Naturals — Pure Cow Desi Ghee, Karak Sidr Honey, Brown Sugar & Organic Gur"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </div>
-      </section>
+      {/* Single Photorealistic Scroll-Driven Cinematic Hero */}
+      <CinematicScrollHero />
 
       {/* Gold-Accented Trust Features Strip */}
       <section className="border-b border-brand-border bg-brand-surface">
@@ -159,6 +87,7 @@ export default async function HomePage() {
       </section>
 
       {/* 8 Store Categories */}
+      <ScrollReveal>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
           <div>
@@ -212,6 +141,8 @@ export default async function HomePage() {
       </section>
 
       {/* Honey & Desi Ghee Grid */}
+      </ScrollReveal>
+      <ScrollReveal>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
           <div>
@@ -243,6 +174,8 @@ export default async function HomePage() {
       </section>
 
       {/* Dry Fruits & Dates Grid */}
+      </ScrollReveal>
+      <ScrollReveal>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
           <div>
@@ -274,6 +207,8 @@ export default async function HomePage() {
       </section>
 
       {/* Organic Foods & Seeds Grid */}
+      </ScrollReveal>
+      <ScrollReveal>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
           <div>
@@ -305,6 +240,7 @@ export default async function HomePage() {
       </section>
 
       {/* Family Packages & Duo Plans */}
+      </ScrollReveal>
       {packagesAndDeals.length > 0 && (
         <section className="bg-brand-surface border-y border-brand-gold/30 py-14 my-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
