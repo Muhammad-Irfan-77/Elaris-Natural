@@ -44,6 +44,7 @@ export interface Product {
   certifications: string[];
   images: string[];
   youtubeId?: string;
+  processVideoUrl?: string;
   variants: ProductVariant[];
   reviews: ProductReview[];
 }

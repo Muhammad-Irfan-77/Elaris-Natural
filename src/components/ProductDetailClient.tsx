@@ -16,6 +16,7 @@ import {
   Truck,
 } from "lucide-react";
 import { getVariantScaleClass, ProductCard } from "@/components/ProductCard";
+import { ProductProcessVideo } from "@/components/ProductProcessVideo";
 import { useStore } from "@/context/StoreContext";
 import {
   buildWhatsAppOrderUrl,
@@ -381,6 +382,9 @@ export function ProductDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Complete Farm-to-Jar Manufacturing Process Video */}
+      <ProductProcessVideo product={product} />
 
       {/* Product Tabs */}
       <div className="mt-14 border-t border-brand-border pt-8">
