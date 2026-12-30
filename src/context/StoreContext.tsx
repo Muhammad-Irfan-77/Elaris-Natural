@@ -107,7 +107,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           regularPrice: selectedVariant.regularPrice,
           image:
             product.images[0] ||
-            "/images/Elaris_Karak_Sidr_Honey_Square_Unlabelled_1080x1080.jpg.jpeg",
+            "/images/products/01-pure-beri-honey.webp",
           quantity,
         },
       ];

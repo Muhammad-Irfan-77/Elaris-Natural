@@ -1,10 +1,8 @@
 import type { BlogPost, Category, Coupon, Product } from "@/types/store";
 
 export const HERO_BANNER_IMAGE = "/images/elaris-hero-banner.jpg";
-export const HONEY_SQUARE_IMAGE =
-  "/images/Elaris_Karak_Sidr_Honey_Square_Unlabelled_1080x1080.jpg.jpeg";
-export const HONEY_STORY_IMAGE =
-  "/images/Elaris_Karak_Sidr_Honey_Story_Unlabelled_1080x1920.jpg.jpeg";
+export const HONEY_SQUARE_IMAGE = "/images/products/01-pure-beri-honey.webp";
+export const HONEY_STORY_IMAGE = "/images/products/01-pure-beri-honey.webp";
 
 export const CATEGORIES: Category[] = [
   {
@@ -12,7 +10,7 @@ export const CATEGORIES: Category[] = [
     name: "Honey",
     description:
       "100% Pure Sidr (Beri), Acacia (Phulai), Robinia, and Premium Nuts Honey.",
-    image: HONEY_SQUARE_IMAGE,
+    image: "/images/products/01-pure-beri-honey.webp",
     featuredOnHome: true,
   },
   {
@@ -20,7 +18,7 @@ export const CATEGORIES: Category[] = [
     name: "Desi Ghee",
     description:
       "Pure Cow & Buffalo Bilona Desi Ghee in 500g, 1kg, 2kg, and 3kg packs.",
-    image: "/images/products/cow-desi-ghee.jpg",
+    image: "/images/products/05-cow-desi-ghee.webp",
     featuredOnHome: true,
   },
   {
@@ -28,7 +26,7 @@ export const CATEGORIES: Category[] = [
     name: "Dry Fruits",
     description:
       "American Almonds, Walnut Kernels, Roasted Cashews, Irani Pista & Mixed Dry Fruits.",
-    image: "/images/products/mixed-dry-fruits.jpg",
+    image: "/images/products/mixed-dry-fruits.webp",
     featuredOnHome: true,
   },
   {
@@ -36,7 +34,7 @@ export const CATEGORIES: Category[] = [
     name: "Dates",
     description:
       "Madina Ajwa, Saudi Mabroom & Irani Mazafati Khajoor in fresh gift boxes.",
-    image: "/images/products/ajwa-dates.jpg",
+    image: "/images/products/Madina_Ajwa_Dates.webp",
     featuredOnHome: true,
   },
   {
@@ -44,7 +42,7 @@ export const CATEGORIES: Category[] = [
     name: "Organic Foods",
     description:
       "Desi Shakkar, Desi Gurr, Khalis Chakki Atta, Pure Mustard Oil & Sesame Oil.",
-    image: "/images/products/brown-sugar-shakkar.jpg",
+    image: "/images/products/07-desi-shakkar.webp",
     featuredOnHome: true,
   },
   {
@@ -52,7 +50,7 @@ export const CATEGORIES: Category[] = [
     name: "Seeds",
     description:
       "Moringa (Sohanjna) Powder, Chia Seeds, Safed Til & Pumpkin Seeds.",
-    image: "/images/products/fine-brown-sugar.jpg",
+    image: "/images/products/chia-seeds.webp",
     featuredOnHome: true,
   },
   {
@@ -60,7 +58,7 @@ export const CATEGORIES: Category[] = [
     name: "Family Packages",
     description:
       "Value family & wellness hampers pairing Desi Ghee, Honey, Dates, Seeds & Dry Fruits.",
-    image: "/images/products/combo-ghee-honey.jpg",
+    image: "/images/products/Family_Package.webp",
     featuredOnHome: true,
   },
   {
@@ -68,7 +66,7 @@ export const CATEGORIES: Category[] = [
     name: "Duo Plan",
     description:
       "Curated Madina Ajwa, Saudi Mabroom & Irani Mazafati Khajoor gift combos.",
-    image: "/images/products/organic-gur.jpg",
+    image: "/images/products/Madina_Dates_Duo.webp",
     featuredOnHome: true,
   },
 ];
@@ -113,7 +111,7 @@ export const PRODUCTS: Product[] = [
       "Zero Sugar Syrup Feeding",
       "Food-Grade Leakproof Jar Packing",
     ],
-    images: [HONEY_SQUARE_IMAGE, HONEY_STORY_IMAGE],
+    images: ["/images/products/01-pure-beri-honey.webp"],
     variants: [
       { id: "sidr-500g", label: "500g", price: 2500, regularPrice: 2500, inStock: true },
       { id: "sidr-1kg", label: "1kg", price: 5000, regularPrice: 5000, inStock: true, badgeText: "Family Jar" },
@@ -163,7 +161,7 @@ export const PRODUCTS: Product[] = [
       "Raw, unfiltered & zero artificial sweeteners",
     ],
     certifications: ["100% Raw Unprocessed Honey"],
-    images: ["/images/products/acacia-honey.jpg", HONEY_SQUARE_IMAGE],
+    images: ["/images/products/02-pure-acacia-honey.webp"],
     variants: [
       { id: "aca-500g", label: "500g", price: 1599, regularPrice: 1599, inStock: true },
       { id: "aca-1kg", label: "1kg", price: 2999, regularPrice: 2999, inStock: true, badgeText: "Save Rs. 199" },
@@ -201,7 +199,7 @@ export const PRODUCTS: Product[] = [
       "Naturally low glycemic index among floral honeys",
     ],
     certifications: ["Lab Verified Raw Harvest"],
-    images: ["/images/products/acacia-honey.jpg", "/images/products/wild-honey.jpg"],
+    images: ["/images/products/03-pure-robinia-honey.webp"],
     variants: [
       { id: "rob-500g", label: "500g", price: 2199, regularPrice: 2199, inStock: true },
       { id: "rob-1kg", label: "1kg", price: 3999, regularPrice: 3999, inStock: true, badgeText: "Save Rs. 399" },
@@ -241,7 +239,7 @@ export const PRODUCTS: Product[] = [
       "100% pure natural honey — zero glucose syrup",
     ],
     certifications: ["Hand-Packed Fresh Batch"],
-    images: ["/images/products/wild-honey.jpg", "/images/products/combo-ghee-honey.jpg"],
+    images: ["/images/products/04-nuts-honey.webp"],
     variants: [
       { id: "nuts-500g", label: "500g", price: 2200, regularPrice: 2200, inStock: true },
       { id: "nuts-1kg", label: "1kg", price: 4000, regularPrice: 4000, inStock: true, badgeText: "Save Rs. 400" },
@@ -285,7 +283,7 @@ export const PRODUCTS: Product[] = [
       "100% Lab Tested for Purity",
       "Leakproof Glass Jar Packaging",
     ],
-    images: ["/images/products/cow-desi-ghee.jpg", "/images/products/combo-ghee-honey.jpg"],
+    images: ["/images/products/05-cow-desi-ghee.webp"],
     variants: [
       { id: "cow-500g", label: "500g", price: 2199, regularPrice: 2500, inStock: true },
       { id: "cow-1kg", label: "1kg", price: 4399, regularPrice: 4850, inStock: true, badgeText: "Popular" },
@@ -335,7 +333,7 @@ export const PRODUCTS: Product[] = [
       "Deal savings on 2kg (Save Rs. 100) and 3kg (Save Rs. 200) jars",
     ],
     certifications: ["Batch Purity Tested", "Zero Additives"],
-    images: ["/images/products/buffalo-desi-ghee.jpg"],
+    images: ["/images/products/06-buffalo-desi-ghee.webp"],
     variants: [
       { id: "buf-500g", label: "500g", price: 2199, regularPrice: 2500, inStock: true },
       { id: "buf-1kg", label: "1kg", price: 4399, regularPrice: 4850, inStock: true, badgeText: "Popular" },
@@ -377,7 +375,7 @@ export const PRODUCTS: Product[] = [
       "Supports natural energy, immunity & joint comfort",
     ],
     certifications: ["Shade-Dried Pure Leaf Batch"],
-    images: ["/images/products/fine-brown-sugar.jpg"],
+    images: ["/images/products/moringa-powder.webp"],
     variants: [
       { id: "mor-100g", label: "100g", price: 649, regularPrice: 649, inStock: true },
       { id: "mor-250g", label: "250g", price: 1299, regularPrice: 1299, inStock: true, badgeText: "Value Pack" },
@@ -415,7 +413,7 @@ export const PRODUCTS: Product[] = [
       "Rich plant-based Omega-3 and calcium source",
     ],
     certifications: ["Triple-Cleaned Export Grade"],
-    images: ["/images/products/fine-brown-sugar.jpg"],
+    images: ["/images/products/chia-seeds.webp"],
     variants: [
       { id: "chia-250g", label: "250g", price: 1500, regularPrice: 1600, inStock: true },
     ],
@@ -453,7 +451,7 @@ export const PRODUCTS: Product[] = [
       "Rich in bone-strengthening calcium & healthy fats",
     ],
     certifications: ["Triple-Sorted Hygienic Pack"],
-    images: ["/images/products/brown-sugar-shakkar.jpg"],
+    images: ["/images/products/White-Sesame-Seeds.webp"],
     variants: [
       { id: "til-250g", label: "250g", price: 400, regularPrice: 500, inStock: true },
       { id: "til-500g", label: "500g", price: 800, regularPrice: 800, inStock: true },
@@ -491,7 +489,7 @@ export const PRODUCTS: Product[] = [
       "Available from 100g trial pack up to 1kg family bag",
     ],
     certifications: ["100% Raw Unroasted Kernels"],
-    images: ["/images/products/masala-gur.jpg"],
+    images: ["/images/products/Pumpkin-Seeds.webp"],
     variants: [
       { id: "pump-100g", label: "100g", price: 399, regularPrice: 399, inStock: true },
       { id: "pump-250g", label: "250g", price: 849, regularPrice: 849, inStock: true },
@@ -534,7 +532,7 @@ export const PRODUCTS: Product[] = [
       "Packed in airtight moisture-lock pouches",
     ],
     certifications: ["Sorted Export Grade"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/american-almonds.webp"],
     variants: [
       { id: "alm-250g", label: "250g", price: 1150, regularPrice: 1150, inStock: true },
       { id: "alm-500g", label: "500g", price: 2250, regularPrice: 2250, inStock: true },
@@ -566,7 +564,7 @@ export const PRODUCTS: Product[] = [
       "Fresh harvest crisp light-amber halves",
     ],
     certifications: ["Vacuum-Checked Fresh Crop"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/american-walnut-kernels.webp"],
     variants: [
       { id: "wal-500g", label: "500g", price: 1600, regularPrice: 1600, inStock: true },
       { id: "wal-1kg", label: "1kg", price: 3200, regularPrice: 3200, inStock: true },
@@ -597,7 +595,7 @@ export const PRODUCTS: Product[] = [
       "Small-batch dry roasted for fresh crunch",
     ],
     certifications: ["Fresh Batch Roasted"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/cashew-kaju.webp"],
     variants: [
       { id: "kaj-250g", label: "250g", price: 1300, regularPrice: 1300, inStock: true },
       { id: "kaj-500g", label: "500g", price: 2600, regularPrice: 2600, inStock: true },
@@ -636,7 +634,7 @@ export const PRODUCTS: Product[] = [
       "Rich in protein, fiber & vitamin B6",
     ],
     certifications: ["Imported Grade-A Harvest"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/irani-pista.webp"],
     variants: [
       { id: "pis-250g", label: "250g", price: 1700, regularPrice: 1700, inStock: true },
       { id: "pis-500g", label: "500g", price: 3350, regularPrice: 3350, inStock: true },
@@ -668,7 +666,7 @@ export const PRODUCTS: Product[] = [
       "Resealable freshness pouch",
     ],
     certifications: ["Fresh Assorted Pack"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/mixed-dry-fruits.webp"],
     variants: [
       { id: "mix-250g", label: "250g", price: 1250, regularPrice: 1250, inStock: true },
       { id: "mix-500g", label: "500g", price: 2500, regularPrice: 2500, inStock: true },
@@ -697,7 +695,7 @@ export const PRODUCTS: Product[] = [
       "Roasted salted mewa blend crafted from whole almonds, cashews, pistachios, and nuts.",
     benefits: ["Lightly roasted & salted for crisp tea-time crunch"],
     certifications: ["Small-Batch Roasted"],
-    images: ["/images/products/mixed-dry-fruits.jpg"],
+    images: ["/images/products/salted-mixed-dry-fruits.webp"],
     variants: [
       { id: "smix-250g", label: "250g", price: 1250, regularPrice: 1250, inStock: true },
       { id: "smix-500g", label: "500g", price: 2500, regularPrice: 2500, inStock: true },
@@ -742,7 +740,7 @@ export const PRODUCTS: Product[] = [
       "Zero sulfur, zero artificial color, clean texture",
     ],
     certifications: ["Zero Rang-Kaat / Sulfur-Free", "Moisture-Sealed Pack"],
-    images: ["/images/products/brown-sugar-shakkar.jpg", "/images/products/fine-brown-sugar.jpg"],
+    images: ["/images/products/07-desi-shakkar.webp"],
     variants: [
       { id: "shak-500g", label: "500g", price: 299, regularPrice: 299, inStock: true },
       { id: "shak-1kg", label: "1kg", price: 499, regularPrice: 499, inStock: true, badgeText: "Best Value" },
@@ -793,7 +791,7 @@ export const PRODUCTS: Product[] = [
       "Rich in natural iron & digestive minerals",
     ],
     certifications: ["Zero Hydro / Zero Artificial Color"],
-    images: ["/images/products/organic-gur.jpg", "/images/products/masala-gur.jpg"],
+    images: ["/images/products/08-desi-gurr.webp"],
     variants: [
       { id: "gur-500g", label: "500g", price: 285, regularPrice: 285, inStock: true },
       { id: "gur-1kg", label: "1kg", price: 475, regularPrice: 475, inStock: true, badgeText: "Best Value" },
@@ -831,7 +829,7 @@ export const PRODUCTS: Product[] = [
       "Freshly milled in 5kg and 10kg family bags",
     ],
     certifications: ["Triple-Cleaned Wheat Grain"],
-    images: ["/images/products/chakki-atta.jpg"],
+    images: ["/images/products/Khalis-Gandum-Atta.webp"],
     variants: [
       { id: "atta-5kg", label: "5kg", price: 1299, regularPrice: 1299, inStock: true },
       { id: "atta-10kg", label: "10kg", price: 2499, regularPrice: 2499, inStock: true, badgeText: "Family Bag" },
@@ -869,7 +867,7 @@ export const PRODUCTS: Product[] = [
       "Zero chemicals or solvent extraction",
     ],
     certifications: ["Cold-Pressed Unrefined Batch"],
-    images: ["/images/products/mustard-oil.jpg"],
+    images: ["/images/products/Sarso-Oil.webp"],
     variants: [
       { id: "sarso-500ml", label: "500ml", price: 699, regularPrice: 699, inStock: true },
       { id: "sarso-1l", label: "1 litre", price: 1199, regularPrice: 1199, inStock: true, badgeText: "Save Rs. 199" },
@@ -906,7 +904,7 @@ export const PRODUCTS: Product[] = [
       "Zero mineral oil or artificial fragrance",
     ],
     certifications: ["Pure Cold-Pressed Oil"],
-    images: ["/images/products/mustard-oil.jpg"],
+    images: ["/images/products/Sesame-Oil.webp"],
     variants: [
       { id: "tiloil-500ml", label: "500ml", price: 1299, regularPrice: 1299, inStock: true },
       { id: "tiloil-1l", label: "1 litre", price: 2499, regularPrice: 2499, inStock: true },
@@ -945,7 +943,7 @@ export const PRODUCTS: Product[] = [
       "Rich in potassium, iron & quick natural energy",
     ],
     certifications: ["Fresh Cold-Chain Storage"],
-    images: ["/images/products/ajwa-dates.jpg"],
+    images: ["/images/products/Irani_Mazafati_Dates.webp"],
     variants: [
       { id: "maz-500g", label: "500g box", price: 800, regularPrice: 800, inStock: true },
       { id: "maz-1kg", label: "1kg", price: 1600, regularPrice: 1600, inStock: true },
@@ -984,7 +982,7 @@ export const PRODUCTS: Product[] = [
       "Available in 250g, 500g, and 1kg gift boxes",
     ],
     certifications: ["Authentic Saudi Origin"],
-    images: ["/images/products/ajwa-dates.jpg"],
+    images: ["/images/products/Madina_Ajwa_Dates.webp"],
     variants: [
       { id: "ajwa-250g", label: "250g", price: 1200, regularPrice: 1200, inStock: true },
       { id: "ajwa-500g", label: "500g", price: 2300, regularPrice: 2300, inStock: true },
@@ -1022,7 +1020,7 @@ export const PRODUCTS: Product[] = [
       "Ideal with Arabic kahwa, milk & gifting",
     ],
     certifications: ["Imported Saudi Premium Grade"],
-    images: ["/images/products/ajwa-dates.jpg"],
+    images: ["/images/products/Madina_Mabroom_Dates.webp"],
     variants: [
       { id: "mab-250g", label: "250g", price: 1200, regularPrice: 1200, inStock: true },
       { id: "mab-500g", label: "500g", price: 2400, regularPrice: 2400, inStock: true },
@@ -1064,7 +1062,7 @@ export const PRODUCTS: Product[] = [
       "Qualifies automatically for FREE nationwide shipping",
     ],
     certifications: ["100% Purity Guaranteed Hamper"],
-    images: ["/images/products/combo-ghee-honey.jpg", HONEY_SQUARE_IMAGE],
+    images: ["/images/products/Family_Package.webp"],
     variants: [
       { id: "fam-bundle", label: "Bundle", price: 10799, regularPrice: 10799, inStock: true },
     ],
@@ -1100,7 +1098,7 @@ export const PRODUCTS: Product[] = [
       "Ideal gift for parents & fitness routines",
     ],
     certifications: ["100% Pure & Natural"],
-    images: ["/images/products/combo-ghee-honey.jpg"],
+    images: ["/images/products/Wellness_Package.webp"],
     variants: [
       { id: "well-bundle", label: "Bundle", price: 4799, regularPrice: 4799, inStock: true },
     ],
@@ -1136,7 +1134,7 @@ export const PRODUCTS: Product[] = [
       "Premium gift-ready packaging",
     ],
     certifications: ["100% Purity Guaranteed"],
-    images: ["/images/products/combo-ghee-honey.jpg"],
+    images: ["/images/products/Wellness-Package-with-Ajwa.webp"],
     variants: [
       { id: "well-ajwa-bundle", label: "Bundle", price: 5799, regularPrice: 5799, inStock: true },
     ],
@@ -1175,7 +1173,7 @@ export const PRODUCTS: Product[] = [
       "Fresh, zero sugar coating",
     ],
     certifications: ["Authentic Saudi Origin"],
-    images: ["/images/products/ajwa-dates.jpg"],
+    images: ["/images/products/Madina_Dates_Duo.webp"],
     variants: [
       { id: "duo-madina", label: "Bundle", price: 4499, regularPrice: 4499, inStock: true },
     ],
@@ -1212,7 +1210,7 @@ export const PRODUCTS: Product[] = [
       "Sealed freshness boxes for long shelf life",
     ],
     certifications: ["Hand-Selected Premium Dates"],
-    images: ["/images/products/ajwa-dates.jpg"],
+    images: ["/images/products/Dates_Gift_Box.webp"],
     variants: [
       { id: "duo-3var", label: "Bundle", price: 5199, regularPrice: 5199, inStock: true },
     ],

@@ -152,7 +152,7 @@ function mapWcProduct(
     images:
       raw.images?.length > 0
         ? raw.images.map((i) => i.src)
-        : ["/images/Elaris_Karak_Sidr_Honey_Square_Unlabelled_1080x1080.jpg.jpeg"],
+        : ["/images/products/01-pure-beri-honey.webp"],
     variants: mappedVariants,
     reviews: [],
   };
@@ -179,7 +179,7 @@ export async function getCategories(): Promise<Category[]> {
       slug: c.slug,
       name: c.name,
       description: stripHtml(c.description || ""),
-      image: c.image?.src || "/images/products/cow-desi-ghee.jpg",
+      image: c.image?.src || "/images/products/05-cow-desi-ghee.webp",
       productCount: c.count,
     }));
   } catch {
