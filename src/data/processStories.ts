@@ -20,35 +20,32 @@ export interface ProductProcessStory {
 export function getProductProcessStory(product: Product): ProductProcessStory {
   const finalImg =
     product.images[0] || "/images/products/01-pure-beri-honey.webp";
+  const slug = product.slug;
 
-  // 1. Desi Ghee (Cow & Buffalo) — 6 Complete Stages
-  if (product.categorySlug === "desi-ghee") {
-    const isBuffalo = product.slug.includes("buffalo");
+  // ===================== 1. DESI GHEE (COW vs BUFFALO — SEPARATE!) =====================
+  if (slug === "desi-cow-ghee") {
     return {
-      eyebrow: "FARM-TO-JAR • 6-STAGE PROCESS",
-      headline: isBuffalo
-        ? "How Our Pure Buffalo Bilona Desi Ghee Is Made"
-        : "How Our Pure Cow Bilona Desi Ghee Is Made",
+      eyebrow: "COW GHEE • 6-STAGE BILONA PROCESS",
+      headline: "How Our Pure Cow Bilona Desi Ghee Is Made",
       summary:
-        "Green pastures → fresh morning milk → whole-milk curd & bilona churning → slow simmering in brass handi → lab purity check → sealed jar.",
+        "Sahiwal cows in green pastures → fresh morning cow milk → whole-milk dahi & wooden bilona → slow simmering in brass handi → golden danedar cooling → sealed jar.",
       scenes: [
         {
           stepNumber: "01",
-          title: "Lush Green Pastures",
-          subtitle: "Grass-Fed Pakistani Dairy Farms",
-          caption: isBuffalo
-            ? "Healthy dairy buffaloes raised on clean green fodder in open rural pastures — zero hormones or synthetic boosters."
-            : "Healthy Sahiwal dairy cows grazing peacefully in lush green Pakistani pastures on natural grass and fodder.",
+          title: "Sahiwal Cows in Green Pastures",
+          subtitle: "Natural Grass-Fed Dairy Farms",
+          caption:
+            "Healthy Sahiwal dairy cows grazing freely in lush green Pakistani pastures on natural grass — zero hormones or synthetic boosters.",
           image: "/images/process/ghee-1-pasture.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: "Fresh Morning Pure Milk",
-          subtitle: "Collected Raw & Unskimmed",
+          title: "Fresh Morning Cow Milk",
+          subtitle: "Pure Unskimmed Whole Milk",
           caption:
-            "Pure, nutrient-rich morning milk is collected fresh in clean vessels — never skimmed or mixed with vegetable fats.",
+            "Nutrient-rich golden cow milk collected fresh every morning in clean vessels — never skimmed or mixed with vegetable fats.",
           image: "/images/process/ghee-milk.jpg",
           motion: "pan-right",
           durationMs: 4000,
@@ -58,7 +55,7 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           title: "Curd Setting & Bilona Churning",
           subtitle: "Whole Milk Dahi → Wooden Madhani",
           caption:
-            "Milk is naturally cultured overnight into fresh dahi and hand-churned with a traditional wooden madhani in earthen matkas to lift pure makhan.",
+            "Cow milk is cultured overnight into fresh dahi and hand-churned with a wooden madhani in clay matkas to lift creamy golden makhan.",
           image: "/images/process/ghee-2-bilona.jpg",
           motion: "pan-left",
           durationMs: 4000,
@@ -68,27 +65,27 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           title: "Slow Low-Flame Simmering",
           subtitle: "Clarifying in Heavy Brass Handi",
           caption:
-            "Fresh white makhan is slow-simmered over gentle flame until golden danedar clarified ghee develops its authentic village aroma.",
+            "Fresh cow makhan is gently simmered over low flame until rich golden-yellow clarified butter develops its signature danedar aroma.",
           image: "/images/process/ghee-3-simmer.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "05",
-          title: "Danedar Cooling & Purity Test",
-          subtitle: "Zero Preservatives, Zero Adulteration",
+          title: "Golden Danedar Purity Check",
+          subtitle: "Lab Verified — Zero Adulteration",
           caption:
-            "Naturally cooled to form rich grainy (danedar) texture and batch-tested for 100% purity before packing.",
-          image: finalImg,
+            "Naturally cooled to form authentic granular cow ghee texture and verified for 100% purity before packing.",
+          image: "/images/products/05-cow-desi-ghee.webp",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "06",
           title: "Sealed Leakproof Elaris Jar",
-          subtitle: "Freshly Packed for Your Family",
+          subtitle: "Pure Cow Desi Ghee Ready to Serve",
           caption:
-            "Hygienically sealed in food-grade leakproof jars and delivered nationwide across Pakistan.",
+            "Hygienically sealed in food-grade jars and delivered fresh nationwide across Pakistan.",
           image: finalImg,
           motion: "zoom-out",
           durationMs: 4000,
@@ -97,83 +94,141 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 2. Pure Honey (Sidr/Beri, Acacia, Robinia, Nuts Honey) — 6 Complete Stages
-  if (product.categorySlug === "honey") {
-    const isNutsHoney = product.slug.includes("nuts");
+  if (slug === "pure-buffalo-ghee") {
     return {
-      eyebrow: "HIVE-TO-JAR • 6-STAGE PROCESS",
-      headline: `How Our ${product.title.split("|")[0].trim()} Is Harvested`,
+      eyebrow: "BUFFALO GHEE • 6-STAGE BILONA PROCESS",
+      headline: "How Our Pure Buffalo Bilona Desi Ghee Is Made",
       summary:
-        "Wild mountain blossom valleys → natural bee nectar collection → capped honeycomb harvest → cold raw extraction → fine straining → sealed glass jar.",
+        "Nili-Ravi buffaloes in green pastures → rich whole buffalo milk → curd & wooden bilona churning → slow simmering → creamy ivory-white cooling → sealed jar.",
       scenes: [
         {
           stepNumber: "01",
-          title: "Wild Blossom Valleys & Apiaries",
-          subtitle: "Pristine Northern Hills & Forests",
+          title: "Nili-Ravi Buffaloes in Green Pastures",
+          subtitle: "Traditional Pakistani Dairy Farms",
           caption:
-            "Wooden bee boxes are placed among wild Sidr (Beri), Phulai (Acacia), and white mountain blossoms during peak natural bloom.",
+            "Healthy glossy black Pakistani dairy buffaloes raised on clean natural green fodder in open rural pastures.",
+          image: "/images/process/buffalo-pasture.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Rich Whole Buffalo Milk",
+          subtitle: "Thick, High-Cream Morning Harvest",
+          caption:
+            "Fresh, naturally thick buffalo milk collected clean every morning with zero skimming or artificial enhancers.",
+          image: "/images/process/ghee-milk.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Overnight Dahi & Wooden Madhani",
+          subtitle: "Traditional Bilona Makhan Extraction",
+          caption:
+            "Cultured overnight into thick dahi and churned slowly with a wooden madhani to separate pure creamy white buffalo makhan.",
+          image: "/images/process/ghee-2-bilona.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Slow Simmering Over Low Flame",
+          subtitle: "Authentic Village Halwa & Paratha Aroma",
+          caption:
+            "Pure buffalo makhan is slow-heated until moisture evaporates completely, locking in deep nutty flavor and grainy texture.",
+          image: "/images/process/ghee-3-simmer.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Creamy Ivory-White Cooling",
+          subtitle: "Zero Blending, Zero Preservatives",
+          caption:
+            "Naturally cools into signature creamy ivory-white buffalo desi ghee — batch-tested for 100% purity.",
+          image: "/images/products/06-buffalo-desi-ghee.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Sealed Leakproof Elaris Jar",
+          subtitle: "Pure Buffalo Desi Ghee Ready to Serve",
+          caption:
+            "Packed fresh in sealed jars for everyday strength, winter halwas, and parathas across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // ===================== 2. HONEY (4 UNIQUE VARIETIES!) =====================
+  if (slug === "sidr-honey") {
+    return {
+      eyebrow: "SIDR (BERI) HONEY • 6-STAGE PROCESS",
+      headline: "How Our 100% Pure Sidr (Beri) Honey Is Harvested",
+      summary:
+        "Wild Beri/Sidr valleys → brief autumn bloom nectar → naturally capped dark-amber combs → cold raw extraction → moisture & HMF purity check → sealed jar.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Wild Sidr (Beri) Tree Valleys",
+          subtitle: "Seasonal Autumn Beri Bloom",
+          caption:
+            "Bee boxes are placed exclusively near wild Sidr (Beri) forests during the short autumn flowering season.",
           image: "/images/process/honey-1-apiary.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: "Naturally Capped Golden Combs",
+          title: "Naturally Capped Sidr Honeycombs",
           subtitle: "Zero Sugar-Syrup Feeding",
           caption:
-            "Bees naturally ripen floral nectar inside wax cells and seal them with beeswax caps — harvested only when fully mature.",
+            "Bees ripen rich dark-amber Beri nectar naturally and seal each honeycomb cell with pure beeswax.",
           image: "/images/process/honey-2-comb.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "03",
-          title: "Cold Raw Honey Extraction",
-          subtitle: "Zero High-Heat Pasteurization",
+          title: "Cold Unheated Extraction",
+          subtitle: "Live Enzymes & Antibacterial Potency",
           caption:
-            "Golden honeycomb frames are cold-spun without heat so live enzymes, natural pollen, and rich aroma remain 100% intact.",
+            "Spun gently without heat pasteurization so thick caramel richness and natural antioxidants remain 100% intact.",
           image: "/images/process/honey-3-extract.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
         {
           stepNumber: "04",
-          title: isNutsHoney
-            ? "Whole Orchard Dry Fruits Selection"
-            : "Fine Mesh Straining",
-          subtitle: isNutsHoney
-            ? "Almonds, Walnuts, Cashews & Pistachios"
-            : "Clean, Thick & Unfiltered",
-          caption: isNutsHoney
-            ? "Crunchy whole almonds, walnut kernels, cashews, and pistachios are freshly sorted from peak-season orchard harvests."
-            : "Gently gravity-strained through fine food-grade mesh to remove wax bits while keeping natural thickness and pollen.",
-          image: isNutsHoney
-            ? "/images/process/orchard-harvest.jpg"
-            : "/images/process/honey-3-extract.jpg",
+          title: "Fine Mesh Straining",
+          subtitle: "Thick, Raw & Unfiltered",
+          caption:
+            "Gravity-strained through food-grade fine mesh to remove wax bits while keeping natural pollen and thickness.",
+          image: "/images/process/honey-3-extract.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "05",
-          title: isNutsHoney
-            ? "Slow Infusion in Pure Raw Honey"
-            : "Moisture & HMF Purity Check",
-          subtitle: isNutsHoney
-            ? "Hand-Packed Energy Powerhouse"
-            : "Lab-Verified Raw Authenticity",
-          caption: isNutsHoney
-            ? "Whole roasted dry fruits are gently infused into thick raw honey with zero glucose syrup or artificial glaze."
-            : "Every batch is checked for natural moisture balance, HMF purity, and authentic floral taste before sealing.",
-          image: isNutsHoney ? "/images/process/nuts-2-assorted.jpg" : finalImg,
+          title: "Moisture & HMF Lab Verification",
+          subtitle: "100% Khalis Beri Ka Shehad",
+          caption:
+            "Every harvest batch is checked for natural low moisture and authentic Sidr aroma with zero glucose mixing.",
+          image: "/images/products/01-pure-beri-honey.webp",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "06",
           title: "Sealed Airtight Elaris Glass Jar",
-          subtitle: "Pure Nature to Your Table",
+          subtitle: "Pure Sidr Honey to Your Table",
           caption:
-            "Packed in tamper-sealed leakproof glass jars and delivered fresh to homes across Pakistan.",
+            "Tamper-sealed in leakproof glass jars and delivered safely across Pakistan.",
           image: finalImg,
           motion: "zoom-out",
           durationMs: 4000,
@@ -182,70 +237,69 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 3. Dates & Duo Plan — 6 Complete Stages
-  if (product.categorySlug === "dates" || product.categorySlug === "duo-plan") {
+  if (slug === "pure-acacia-honey") {
     return {
-      eyebrow: "OASIS-TO-BOX • 6-STAGE PROCESS",
-      headline: "From Sacred Date Palm Groves to Your Gift Box",
+      eyebrow: "ACACIA (PHULAI) HONEY • 6-STAGE PROCESS",
+      headline: "How Our Pure Acacia (Phulai / Palosa) Honey Is Harvested",
       summary:
-        "Heritage palm groves → natural sun-ripening → hand harvesting → clean cold-chain storage → grade-A hand sorting → sealed gift box.",
+        "Golden Phulai blossom foothills → wild bee foraging → light golden capped combs → cold raw extraction → crystal clarity check → sealed jar.",
       scenes: [
         {
           stepNumber: "01",
-          title: "Heritage Date Palm Groves",
-          subtitle: "Madina Sharif, Saudi & Iranian Oases",
+          title: "Sunlit Phulai & Kikar Blossom Hills",
+          subtitle: "Wild Golden Floral Season",
           caption:
-            "Grown in sun-drenched heritage palm groves where warm desert climate naturally builds rich caramel sweetness.",
-          image: "/images/process/dates-oasis.jpg",
+            "Hives are stationed among blooming wild Phulai (Acacia / Palosa) blossoms for mild, delicate floral nectar.",
+          image: "/images/process/mustard-1-field.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: "Natural Tree-Ripening & Picking",
-          subtitle: "Harvested at Peak Softness",
+          title: "Mountain Apiary Collection",
+          subtitle: "100% Natural Wild Foraging",
           caption:
-            "Clusters of dark Ajwa, golden Mabroom, and juicy Mazafati dates are handpicked right at natural maturity.",
-          image: "/images/process/dates-2-bowl.jpg",
+            "Bees gather pure Phulai blossom nectar naturally with zero artificial sugar feeding.",
+          image: "/images/process/honey-1-apiary.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "03",
-          title: "Natural Sun-Curing",
-          subtitle: "Zero Glucose Glaze or Sugar Syrup",
+          title: "Light Golden Honeycomb Frames",
+          subtitle: "Naturally Slow to Crystallize",
           caption:
-            "Cured cleanly without artificial oil shine or added sugar coating so every date keeps its authentic origin flavor.",
-          image: "/images/process/dates-2-bowl.jpg",
+            "Mature Acacia combs yield a naturally smooth, light-golden honey loved by kids, tea drinkers, and morning warm-water routines.",
+          image: "/images/process/honey-2-comb.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
         {
           stepNumber: "04",
-          title: "Hygienic Cleaning & Cold Chain",
-          subtitle: "Freshness & Softness Locked In",
+          title: "Cold Raw Extraction",
+          subtitle: "Zero Heat, Pure Floral Sweetness",
           caption:
-            "Gently dry-cleaned and stored in temperature-controlled cold rooms to preserve tender melt-in-mouth texture.",
-          image: "/images/process/dates-3-hand.jpg",
+            "Cold-extracted and gently strained so natural lightness, silky flow, and mild floral aroma stay preserved.",
+          image: "/images/process/honey-3-extract.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "05",
-          title: "Hand-Graded Jumbo Selection",
-          subtitle: "Only Plump Grade-A Dates Pass",
+          title: "Clarity & Purity Verification",
+          subtitle: "Zero Artificial Sweeteners",
           caption:
-            "Each batch is individually inspected by hand so every box contains uniform, plump, spotless dates.",
-          image: finalImg,
+            "Batch-tested for pure Kikar / Phulai floral authenticity and natural enzyme freshness.",
+          image: "/images/products/02-pure-acacia-honey.webp",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "06",
-          title: "Freshness-Sealed Elaris Gift Box",
-          subtitle: "Ready for Daily Sunnah & Gifting",
+          title: "Sealed Airtight Elaris Jar",
+          subtitle: "Everyday Pure Acacia Honey",
           caption:
-            "Sealed cleanly in protective Elaris boxes and delivered fresh nationwide across Pakistan.",
+            "Packed fresh in leakproof glass jars and dispatched nationwide.",
           image: finalImg,
           motion: "zoom-out",
           durationMs: 4000,
@@ -254,70 +308,212 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 4. Dry Fruits — 6 Complete Stages
-  if (product.categorySlug === "dry-fruits") {
+  if (slug === "pure-robinia-honey") {
     return {
-      eyebrow: "ORCHARD-TO-PACK • 6-STAGE PROCESS",
-      headline: "From Mountain Orchards to Your Fresh Dry Fruit Pack",
+      eyebrow: "ROBINIA HONEY • 6-STAGE PROCESS",
+      headline: "How Our Pure Robinia (White Blossom) Honey Is Harvested",
       summary:
-        "Mountain orchards → peak harvest → clean shelling → small-batch prep → triple quality sorting → moisture-lock Elaris pack.",
+        "Pristine northern white-blossom valleys → delicate Robinia nectar → capped combs → cold raw extraction → low-GI purity check → sealed jar.",
       scenes: [
         {
           stepNumber: "01",
-          title: "Sun-Drenched Mountain Orchards",
-          subtitle: "Fresh Seasonal Nut Crops",
+          title: "Northern White Blossom Valleys",
+          subtitle: "Safed Phoolon Ka Shehad",
           caption:
-            "Sourced directly from peak-season almond, walnut, cashew, and Irani Akbari pistachio orchards.",
-          image: "/images/process/orchard-harvest.jpg",
+            "Harvested from pristine northern mountain valleys where white Robinia locust blossoms bloom briefly each spring.",
+          image: "/images/process/honey-1-apiary.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: "Peak Harvest & Natural Drying",
-          subtitle: "Zero Stale Warehouse Stock",
+          title: "Delicate Capped Robinia Combs",
+          subtitle: "Crystal-Clear Pale Gold Nectar",
           caption:
-            "Harvested fresh and naturally dried to preserve crisp crunch and rich heart-healthy natural oils.",
-          image: "/images/process/orchard-harvest.jpg",
+            "Mature combs naturally filled with soothing, pale-golden Robinia nectar — valued for its silky finish.",
+          image: "/images/process/honey-2-comb.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "03",
-          title: "Careful Shelling & Kernel Grading",
-          subtitle: "Jumbo Whole Kernels Preserved",
+          title: "Gentle Cold Extraction",
+          subtitle: "Unheated Raw Harvest",
           caption:
-            "Carefully shelled to keep whole crisp halves intact with minimal broken pieces or dust.",
-          image: "/images/process/nuts-2-assorted.jpg",
+            "Extracted cold without high heat so delicate floral notes and natural antioxidants remain untouched.",
+          image: "/images/process/honey-3-extract.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
         {
           stepNumber: "04",
-          title: "Small-Batch Dry Roasting / Prep",
-          subtitle: "Light Sea Salt or Pure Raw",
+          title: "Fine Mesh Gravity Straining",
+          subtitle: "Silky Liquid Clarity",
           caption:
-            "Roasted varieties are slow-roasted in small batches with light salt; raw varieties stay 100% natural and unroasted.",
+            "Strained cleanly through food-grade mesh for crystal-clear golden brilliance that stays naturally liquid.",
+          image: "/images/process/honey-3-extract.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Lab-Verified Raw Purity",
+          subtitle: "Naturally Gentle & Pure",
+          caption:
+            "Checked batch-by-batch for authentic Robinia purity with zero sugar syrup or additives.",
+          image: "/images/products/03-pure-robinia-honey.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Sealed Airtight Elaris Glass Jar",
+          subtitle: "Pure Robinia Honey Delivered Fresh",
+          caption:
+            "Tamper-sealed in glass jars and delivered safely across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "best-nuts-honey") {
+    return {
+      eyebrow: "NUTS HONEY • 6-STAGE INFUSION PROCESS",
+      headline: "How Our Best Nuts Honey (Shehad Mewa) Is Crafted",
+      summary:
+        "Raw mountain honey harvest → whole almonds → crisp walnut halves → roasted cashews & pista → slow honey-nut infusion → sealed jar.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Raw Mountain Honey Harvest",
+          subtitle: "100% Pure Unfiltered Honey Base",
+          caption:
+            "Starts with thick, raw mountain honey harvested directly from natural apiaries with zero glucose syrup.",
+          image: "/images/process/honey-2-comb.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Whole Sweet California Almonds",
+          subtitle: "Hand-Sorted Crisp Badam",
+          caption:
+            "Whole sweet almond kernels carefully sorted for crunch and zero bitterness.",
+          image: "/images/process/almond-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Fresh Walnut Kernels & Cashews",
+          subtitle: "Akhrot Giri, Kaju & Irani Pista",
+          caption:
+            "Fresh light-amber walnut halves, whole roasted cashews, and green pistachios prepared in small batches.",
+          image: "/images/process/walnut-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Balanced Royal Nut Blend",
+          subtitle: "Generous Whole Nuts — Zero Fillers",
+          caption:
+            "Every jar is loaded generously with whole premium dry fruits rather than cheap broken bits.",
           image: "/images/process/nuts-2-assorted.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "05",
-          title: "Triple Quality Inspection",
-          subtitle: "Export Grade Aroma & Crunch",
+          title: "Slow Raw Honey Infusion",
+          subtitle: "Golden Energy Spoon",
           caption:
-            "Every lot is hand-checked for sweetness, crunch, and zero rancidity before entering packaging.",
+            "Pure raw golden honey is poured slowly over the dry fruits so every nut coats evenly and stays crisp.",
+          image: "/images/process/honey-3-extract.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Hand-Packed Sealed Elaris Jar",
+          subtitle: "Ready Daily Winter & Vitality Booster",
+          caption:
+            "Sealed fresh in airtight glass jars and dispatched nationwide across Pakistan.",
           image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // ===================== 3. DRY FRUITS (EACH NUT 100% ITS OWN!) =====================
+  if (slug === "american-almonds") {
+    return {
+      eyebrow: "AMERICAN ALMONDS • 6-STAGE PROCESS",
+      headline: "From Almond Orchards to Your Crisp Badam Giri Pack",
+      summary:
+        "Fresh almond harvest → natural sun-drying → whole kernel shelling → sweet non-bitter sorting → crispness check → airtight pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Fresh Seasonal Almond Harvest",
+          subtitle: "Sweet Nonpareil California Crop",
+          caption:
+            "Harvested fresh at peak ripeness for naturally sweet, oil-rich almond kernels.",
+          image: "/images/process/almond-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Natural Sun-Drying",
+          subtitle: "Locking In Crisp Crunch",
+          caption:
+            "Naturally dried to bring moisture down cleanly so every almond stays crisp and aromatic.",
+          image: "/images/process/almond-2-raw.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Gentle Whole-Kernel Shelling",
+          subtitle: "Uniform Intact Badam Giri",
+          caption:
+            "Precision-shelled to keep whole almond kernels intact with minimal broken pieces.",
+          image: "/images/process/almond-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Hand-Sorting Sweet Kernels",
+          subtitle: "Zero Bitter Almonds",
+          caption:
+            "Sorted carefully by size and sweetness — ideal for overnight soaking, daily snacking, and desserts.",
+          image: "/images/process/almond-2-raw.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Freshness & Vitamin-E Check",
+          subtitle: "Export Grade Quality",
+          caption:
+            "Checked for fresh sweet nutty aroma and zero stale warehouse stock.",
+          image: "/images/products/american-almonds.webp",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "06",
           title: "Airtight Moisture-Lock Pack",
-          subtitle: "Orchard Freshness to Your Door",
+          subtitle: "Fresh Badam Delivered Nationwide",
           caption:
-            "Sealed immediately in freshness-lock Elaris pouches so every bite stays crunchy.",
+            "Sealed immediately in moisture-lock pouches so every almond stays crisp.",
           image: finalImg,
           motion: "zoom-out",
           durationMs: 4000,
@@ -326,169 +522,804 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 5. Organic Foods — Complete 6-Stage Journeys for Oils, Chakki Atta, and Desi Gurr / Shakkar!
+  if (slug === "american-walnuts") {
+    return {
+      eyebrow: "WALNUT KERNELS • 6-STAGE PROCESS",
+      headline: "From Walnut Orchards to Fresh Akhrot Giri Halves",
+      summary:
+        "Mountain walnut harvest → natural curing → clean shell cracking → light-amber halves sorting → Omega-3 vacuum check → sealed pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Autumn Walnut Orchard Harvest",
+          subtitle: "Fresh Crop Whole Walnuts",
+          caption:
+            "Whole walnuts harvested fresh under autumn walnut canopies for sweet, non-rancid nutty flavor.",
+          image: "/images/process/walnut-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Clean Shell Cracking",
+          subtitle: "Releasing Light-Amber Akhrot Giri",
+          caption:
+            "Carefully cracked to free plump, light-golden walnut halves without crushing the delicate kernel.",
+          image: "/images/process/walnut-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Shell-Free Kernel Sorting",
+          subtitle: "Zero Hard Shell Fragments",
+          caption:
+            "Thoroughly hand-sorted to remove shell fragments and dark bitter pieces.",
+          image: "/images/process/walnut-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Brain-Boosting Omega-3 Protection",
+          subtitle: "Cool Hygienic Storage",
+          caption:
+            "Stored cool immediately after shelling to protect delicate Omega-3 ALA fatty acids from heat.",
+          image: "/images/products/american-walnut-kernels.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Vacuum Freshness Check",
+          subtitle: "Crisp & Sweet Every Bite",
+          caption:
+            "Inspected batch-by-batch for light amber color, fresh crunch, and rich nutty taste.",
+          image: "/images/products/american-walnut-kernels.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Freshness Pack",
+          subtitle: "Pure Akhrot Giri to Your Door",
+          caption:
+            "Sealed airtight to keep orchard crunch intact all the way to your home.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "cashew-nuts-kaju") {
+    return {
+      eyebrow: "ROASTED KAJU • 6-STAGE PROCESS",
+      headline: "How Our Roasted & Salted Jumbo Cashews (Kaju) Are Crafted",
+      summary:
+        "Fresh cashew harvest → jumbo whole shelling → slow copper-pan dry roasting → light sea salt seasoning → crispness check → sealed pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Fresh Jumbo Cashew Selection",
+          subtitle: "Whole Creamy Kaju Grade",
+          caption:
+            "Only jumbo whole cashew nuts are selected — minimizing broken pieces for buttery crunch.",
+          image: "/images/process/cashew-2-bowl.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Clean Peeling & Whole Grading",
+          subtitle: "Uniform Plump Cashew Kernels",
+          caption:
+            "Cleaned and graded by size so every cashew roasts evenly to a golden finish.",
+          image: "/images/process/cashew-2-bowl.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Small-Batch Dry Roasting",
+          subtitle: "Zero Heavy Frying Oil",
+          caption:
+            "Slowly dry-roasted in shallow pans in small batches to bring out natural creamy-sweet aroma.",
+          image: "/images/process/cashew-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Light Sea Salt Seasoning",
+          subtitle: "Balanced Namkeen Kaju Crunch",
+          caption:
+            "Lightly dusted with fine salt while warm for a crisp, irresistible tea-time & guest snack.",
+          image: "/images/process/cashew-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Cooling & Crispness Check",
+          subtitle: "Freshly Roasted Batch",
+          caption:
+            "Cooled cleanly and checked for golden color and crisp snap before sealing.",
+          image: "/images/products/cashew-kaju.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Moisture-Lock Pack",
+          subtitle: "Crunchy Namkeen Kaju Delivered Fresh",
+          caption:
+            "Sealed immediately so every cashew arrives crisp and fresh.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "irani-pista-akbari") {
+    return {
+      eyebrow: "IRANI AKBARI PISTA • 6-STAGE PROCESS",
+      headline: "From Iranian Orchards to Your Jumbo Akbari Pista Pack",
+      summary:
+        "Iranian pistachio harvest → naturally split open shells → vibrant green kernel grading → light sea-salt roasting → quality check → sealed pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Authentic Iranian Pistachio Harvest",
+          subtitle: "Prized Elongated Akbari Variety",
+          caption:
+            "Sourced from authentic Grade-A Iranian Akbari pistachio harvests famous for large elongated kernels.",
+          image: "/images/process/pistachio-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Naturally Split Open Shells",
+          subtitle: "Easy-Open Sun-Ripened Pista",
+          caption:
+            "Ripened naturally on the tree until shells split cleanly open — no artificial cracking needed.",
+          image: "/images/process/pistachio-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Vibrant Green Kernel Grading",
+          subtitle: "Plump, Rich & Aromatic",
+          caption:
+            "Sorted carefully for large open shells and rich green kernels packed with protein and vitamin B6.",
+          image: "/images/products/irani-pista.webp",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Small-Batch Light Salt Roasting",
+          subtitle: "Crisp Traditional Namkeen Pista",
+          caption:
+            "Slow-roasted with a light touch of sea salt to enhance the signature nutty Iranian pistachio aroma.",
+          image: "/images/products/irani-pista.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Empty-Shell Removal & Check",
+          subtitle: "Maximum Edible Kernels",
+          caption:
+            "Inspected carefully to remove closed or empty shells so every handful is full of crisp pista.",
+          image: "/images/products/irani-pista.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Freshness Pack",
+          subtitle: "Royal Irani Pista to Your Home",
+          caption:
+            "Sealed airtight to preserve crunch and fresh roasted flavor.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // Mixed & Salted Mixed Dry Fruits
+  if (product.categorySlug === "dry-fruits") {
+    const isSalted = slug.includes("salted");
+    return {
+      eyebrow: isSalted
+        ? "SALTED MIXED DRY FRUITS • 6-STAGE PROCESS"
+        : "MIXED DRY FRUITS • 6-STAGE PROCESS",
+      headline: isSalted
+        ? "How Our Roasted & Salted Mixed Dry Fruits Are Crafted"
+        : "How Our Premium Mixed Dry Fruits Are Blended",
+      summary:
+        "Mountain orchards → sweet almonds → walnut halves → roasted cashews & pista → balanced whole-nut blending → sealed pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Peak-Season Orchard Harvest",
+          subtitle: "Fresh Crop Whole Nuts",
+          caption:
+            "Every nut in our mix comes from fresh seasonal harvests — zero stale stock or cheap fillers.",
+          image: "/images/process/orchard-harvest.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Whole Sweet Almonds Selected",
+          subtitle: "Crisp Nonpareil Badam",
+          caption:
+            "Whole sweet almonds hand-sorted for crunch and natural Vitamin E.",
+          image: "/images/process/almond-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Fresh Walnut Kernels Added",
+          subtitle: "Omega-3 Rich Akhrot Halves",
+          caption:
+            "Light-amber walnut halves paired for balanced daily brain and heart nutrition.",
+          image: "/images/process/walnut-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: isSalted
+            ? "Small-Batch Dry Roasting & Light Salt"
+            : "Whole Cashews & Irani Pista Added",
+          subtitle: isSalted
+            ? "Crisp Tea-Time Namkeen Mewa"
+            : "Balanced Unsalted Royal Blend",
+          caption: isSalted
+            ? "Whole almonds, cashews, and pistachios slow-roasted in small batches with light sea salt."
+            : "Creamy whole cashews and vibrant pistachios blended evenly for natural unsalted energy.",
+          image: "/images/process/cashew-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Balanced Quality Inspection",
+          subtitle: "Even Ratio in Every Pack",
+          caption:
+            "Checked for uniform nut ratio, crisp crunch, and clean aroma before sealing.",
+          image: "/images/process/nuts-2-assorted.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Resealable Elaris Pack",
+          subtitle: "Fresh Mewa Delivered Nationwide",
+          caption:
+            "Sealed airtight to lock in orchard crunch all the way to your doorstep.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // ===================== 4. DATES (EACH VARIETY UNIQUE!) =====================
+  if (slug === "premium-madina-ajwa-khajoor") {
+    return {
+      eyebrow: "MADINA AJWA DATES • 6-STAGE PROCESS",
+      headline: "From Madina Sharif Palm Groves to Your Ajwa Box",
+      summary:
+        "Madina Al-Munawwarah oasis → natural dark-berry ripening → zero sugar glaze curing → plump round Ajwa grading → authenticity check → gift box.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Madina Al-Munawwarah Palm Groves",
+          subtitle: "Authentic Blessed Saudi Origin",
+          caption:
+            "Harvested directly from heritage Ajwa palm orchards in Madina Sharif, prized for centuries for Sunnah nutrition.",
+          image: "/images/process/dates-oasis.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Natural Dark-Berry Tree Ripening",
+          subtitle: "Rich Antioxidant Signature Texture",
+          caption:
+            "Left on the palm until Ajwa dates reach their iconic dark ebony-brown tone and gentle prune-caramel sweetness.",
+          image: "/images/process/dates-2-bowl.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Zero Sugar Glaze or Oil Wash",
+          subtitle: "100% Natural Dry-Cleaned Dates",
+          caption:
+            "Never coated with artificial glucose syrup or shine oil — preserving Ajwa's natural soft ridges and pure taste.",
+          image: "/images/process/dates-3-hand.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Plump Round Ajwa Hand-Grading",
+          subtitle: "Soft & Fleshy Grade-A Only",
+          caption:
+            "Individually hand-sorted to select plump, soft, spotless Madina Ajwa dates with rich natural pulp.",
+          image: "/images/products/Madina_Ajwa_Dates.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Cold-Chain Freshness Storage",
+          subtitle: "Tender Texture Preserved",
+          caption:
+            "Kept in clean cold storage from Saudi harvest to packing so every Ajwa stays moist and tender.",
+          image: "/images/products/Madina_Ajwa_Dates.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Sealed Elaris Madina Ajwa Box",
+          subtitle: "250g, 500g & 1kg Gift Boxes",
+          caption:
+            "Packed neatly in protective freshness boxes for daily Sunnah wellness and family gifting.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "premium-saudi-mabroom-khajoor") {
+    return {
+      eyebrow: "SAUDI MABROOM DATES • 6-STAGE PROCESS",
+      headline: "From Saudi Palm Oases to Your Mabroom Khajoor Box",
+      summary:
+        "Saudi Arabian palm oases → elongated bronze ripening → low-moisture sun curing → slender Lambi Khajoor sorting → kahwa-ready freshness → gift box.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Saudi Arabian Date Palm Oases",
+          subtitle: "Grade-A Imported Saudi Harvest",
+          caption:
+            "Cultivated in sunlit Saudi palm groves famous for elongated, slender bronze Mabroom (Lambi Khajoor) dates.",
+          image: "/images/process/dates-oasis.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Natural Low-Moisture Sun Curing",
+          subtitle: "Firm, Pleasant Toffee Chew",
+          caption:
+            "Naturally cured in desert air so Mabroom dates develop their signature slender wrinkled skin and mild caramel chew.",
+          image: "/images/process/dates-2-bowl.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Zero Added Syrup or Stickiness",
+          subtitle: "Clean Dry-Touch Surface",
+          caption:
+            "100% naturally sweet with zero sticky glucose coating — ideal to serve with Arabic kahwa, tea, or warm milk.",
+          image: "/images/process/dates-3-hand.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Slender Long-Grade Hand Sorting",
+          subtitle: "Uniform Golden-Bronze Size",
+          caption:
+            "Hand-graded for uniform elongated shape, clean bronze skin, and zero broken pieces.",
+          image: "/images/products/Madina_Mabroom_Dates.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Hygienic Freshness Inspection",
+          subtitle: "Premium Saudi Grade A",
+          caption:
+            "Checked for fresh toffee aroma and clean natural sweetness before boxing.",
+          image: "/images/products/Madina_Mabroom_Dates.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Sealed Elaris Mabroom Box",
+          subtitle: "250g, 500g & 1kg Packs",
+          caption:
+            "Packed neatly in freshness-sealed boxes and delivered nationwide across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "irani-mazafati-khajoor") {
+    return {
+      eyebrow: "IRANI MAZAFATI DATES • 6-STAGE PROCESS",
+      headline: "From Bam Iranian Palm Groves to Your Fresh Mazafati Box",
+      summary:
+        "Bam Iranian oasis → peak juicy ripening → gentle hand-picking → cold-chain softness lock → glossy dark sorting → sealed 500g/1kg box.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Bam Iranian Date Palm Oases",
+          subtitle: "World-Famous Soft Mazafati Origin",
+          caption:
+            "Harvested from lush Bam Iranian palm gardens renowned for the world's softest, juiciest dark Mazafati dates.",
+          image: "/images/process/dates-oasis.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Gentle Hand-Picking at Peak Juiciness",
+          subtitle: "Melt-in-Mouth Caramel Pulp",
+          caption:
+            "Carefully hand-harvested so the delicate thin dark skin stays intact around rich, creamy caramel flesh.",
+          image: "/images/process/dates-2-bowl.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Immediate Cold-Chain Storage",
+          subtitle: "Natural Moisture Preserved",
+          caption:
+            "Transferred straight into cool storage with zero added sugar so every date stays fresh, soft, and naturally juicy.",
+          image: "/images/process/dates-3-hand.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Soft & Fleshy Layer Sorting",
+          subtitle: "Zero Dry or Crushed Dates",
+          caption:
+            "Hand-layered neatly into boxes to prevent crushing and ensure uniform glossy dark quality.",
+          image: "/images/products/Irani_Mazafati_Dates.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Potassium & Quick Energy Purity",
+          subtitle: "Ideal for Iftar & Daily Snacking",
+          caption:
+            "100% pure fruit with natural potassium, iron, and instant energy for the whole family.",
+          image: "/images/products/Irani_Mazafati_Dates.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Freshness-Sealed Mazafati Box",
+          subtitle: "500g Box & 1kg Family Pack",
+          caption:
+            "Sealed cleanly and delivered quickly across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // Duo Plan Dates Gift Boxes
+  if (product.categorySlug === "duo-plan") {
+    return {
+      eyebrow: "ROYAL DATES GIFT BOX • 6-STAGE PROCESS",
+      headline: "How Our Signature Arabian & Iranian Dates Gift Box Is Curated",
+      summary:
+        "Madina & Saudi groves → dark Ajwa selection → elongated Mabroom grading → soft Mazafati pairing → freshness check → royal gift box.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Heritage Saudi & Iranian Palm Groves",
+          subtitle: "Authentic Multi-Origin Harvest",
+          caption:
+            "Brings together the finest date varieties straight from Madina Sharif, Saudi oases, and Bam Iran.",
+          image: "/images/process/dates-oasis.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Madina Ajwa Selection",
+          subtitle: "Soft Dark-Berry Sunnah Dates",
+          caption:
+            "Plump, genuine Madina Ajwa dates hand-selected for rich antioxidant sweetness.",
+          image: "/images/products/Madina_Ajwa_Dates.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Saudi Mabroom Grading",
+          subtitle: "Chewy Golden-Bronze Lambi Khajoor",
+          caption:
+            "Slender, naturally sweet Saudi Mabroom dates paired for kahwa and guest serving.",
+          image: "/images/products/Madina_Mabroom_Dates.webp",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Zero Sugar Glaze — 100% Pure",
+          subtitle: "Cold-Stored Freshness",
+          caption:
+            "Every variety is naturally cured with zero glucose wash and kept cool for peak softness.",
+          image: "/images/process/dates-3-hand.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Elegant Gift Compartment Packing",
+          subtitle: "Ready for Ramadan, Eid & Corporate Gifting",
+          caption:
+            "Neatly arranged in protective freshness boxes so each variety keeps its distinct aroma.",
+          image: finalImg,
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Sealed Royal Elaris Dates Hamper",
+          subtitle: "Delivered Nationwide Across Pakistan",
+          caption:
+            "Cushioned and sealed for safe, gift-ready delivery straight to your doorstep.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // ===================== 5. ORGANIC FOODS (EACH PRODUCT UNIQUE!) =====================
+  if (slug === "khalis-gandum-chakki-atta") {
+    return {
+      eyebrow: "CHAKKI ATTA • 6-STAGE ADVANCED MILLING",
+      headline: "How Our Stone-Ground Khalis Chakki Atta Is Milled",
+      summary:
+        "Golden desi wheat fields → grain harvesting → hygienic washing & stone-free cleaning → modern hygienic stone chakki milling → whole-grain bran check → fresh bag.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Golden Desi Wheat Fields",
+          subtitle: "Sun-Ripened Farm Harvest",
+          caption:
+            "Selected desi whole wheat grown in fertile Pakistani fields and ripened naturally under golden spring sun.",
+          image: "/images/process/wheat-1-field.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Plump Grain Harvesting",
+          subtitle: "High-Nutrition Whole Wheat",
+          caption:
+            "Full-bodied wheat grains harvested cleanly for naturally sweet, soft everyday rotis.",
+          image: "/images/process/wheat-1-field.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Hygienic Washing & Stone-Free Cleaning",
+          subtitle: "Zero Dust, Zero Grit",
+          caption:
+            "Wheat grains pass through multi-stage cleaning and washing before entering the mill — 100% clean and stone-free.",
+          image: "/images/process/advanced-chakki-mill.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Modern Hygienic Stone Chakki Milling",
+          subtitle: "Cool Slow-Speed Grinding",
+          caption:
+            "Milled in a clean, advanced stainless-steel stone chakki at controlled low temperature so natural wheat nutrients never burn.",
+          image: "/images/process/advanced-chakki-mill.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Whole-Grain Bran (Choker) Intact",
+          subtitle: "Zero Maida, Zero Chemical Bleach",
+          caption:
+            "Natural wheat germ and fiber stay untouched — producing soft, nutritious rotis that stay tender all day.",
+          image: "/images/products/Khalis-Gandum-Atta.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Freshly Packed Elaris Atta Bag",
+          subtitle: "5kg & 10kg Hygienic Family Bags",
+          caption:
+            "Packed fresh right after milling and delivered straight to your kitchen.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "pure-mustard-oil") {
+    return {
+      eyebrow: "SARSO OIL • 6-STAGE COLD-PRESS PROCESS",
+      headline: "How Our Wooden-Kolhu Pure Mustard (Sarso) Oil Is Extracted",
+      summary:
+        "Blooming yellow mustard fields → seed harvesting → clean sifting → wooden kolhu cold pressing → natural gravity settling → sealed bottle.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Blooming Yellow Mustard Fields",
+          subtitle: "Fertile Punjab Sarson Crop",
+          caption:
+            "Vibrant golden sarson (mustard) fields blooming naturally across rural Punjab at peak oil richness.",
+          image: "/images/process/mustard-1-field.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Mustard Seed Harvesting & Drying",
+          subtitle: "Peak-Maturity Desi Sarson Seeds",
+          caption:
+            "Mature mustard pods are harvested and naturally sun-dried for optimal cold-press oil yield.",
+          image: "/images/process/mustard-1-field.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Wooden Kolhu Cold-Pressing",
+          subtitle: "Low-Heat Slow Extraction",
+          caption:
+            "Clean mustard seeds are slowly cold-pressed in a traditional wooden kolhu without hexane solvents or high heat.",
+          image: "/images/process/chakki-kolhu.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Pungent Natural Aroma Locked In",
+          subtitle: "Rich in MUFA & Omega-3",
+          caption:
+            "Cold extraction preserves authentic sharp sarson aroma ideal for traditional cooking, pickles, and hair/body massage.",
+          image: "/images/process/chakki-kolhu.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Natural Gravity Settling",
+          subtitle: "Zero Refining or Mineral Oil Mixing",
+          caption:
+            "Allowed to settle cleanly in food-grade vessels with zero chemical bleaching or artificial fragrance.",
+          image: "/images/products/Sarso-Oil.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Leakproof Sealed Elaris Bottle",
+          subtitle: "500ml & 1 Litre Pure Sarso Oil",
+          caption:
+            "Bottled fresh in sealed containers and delivered safely across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "pure-sesame-oil") {
+    return {
+      eyebrow: "TIL OIL • 6-STAGE COLD-PRESS PROCESS",
+      headline: "How Our Cold-Pressed Pure Sesame (Til) Oil Is Extracted",
+      summary:
+        "Clean white sesame harvest → triple seed sifting → wooden kolhu cold pressing → Vitamin-E rich extraction → natural settling → sealed bottle.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Clean White Sesame Seed Harvest",
+          subtitle: "Pure Desi Safed Til Crop",
+          caption:
+            "Selected creamy-white sesame seeds harvested from clean farms for high natural Vitamin E and sesamol.",
+          image: "/images/process/sesame-white-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Triple-Cleaned Safed Til",
+          subtitle: "100% Stone-Free Pure Seeds",
+          caption:
+            "Thoroughly sifted and cleaned so only pure, plump white sesame seeds enter the cold press.",
+          image: "/images/process/sesame-white-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Slow Wooden Kolhu Cold-Pressing",
+          subtitle: "Zero Solvent Extraction",
+          caption:
+            "Cold-pressed slowly at low temperature to extract silky golden Til ka Tel without damaging antioxidants.",
+          image: "/images/process/chakki-kolhu.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Natural Gravity Clarification",
+          subtitle: "Zero Mineral Oil or Fragrance",
+          caption:
+            "Naturally settled for clean golden clarity — ideal for salads, traditional remedies, and joint/skin massage.",
+          image: "/images/products/Sesame-Oil.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Batch Purity Verification",
+          subtitle: "100% Single-Origin Til Ka Tel",
+          caption:
+            "Checked for nutty natural aroma and 100% unrefined purity before bottling.",
+          image: "/images/products/Sesame-Oil.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Leakproof Sealed Elaris Bottle",
+          subtitle: "500ml & 1 Litre Pure Sesame Oil",
+          caption:
+            "Packed in leakproof bottles and delivered nationwide across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // Desi Shakkar & Desi Gurr — Complete 6-Stage Sugarcane Journey!
   if (product.categorySlug === "organic-foods") {
-    const isOil =
-      product.slug.includes("oil") || product.title.toLowerCase().includes("oil");
-    const isAtta = product.slug.includes("atta");
-    const isSesameOil = product.slug.includes("sesame");
-
-    if (isOil) {
-      return {
-        eyebrow: "SEED-TO-BOTTLE • 6-STAGE PROCESS",
-        headline: isSesameOil
-          ? "How Our Cold-Pressed Pure Sesame (Til) Oil Is Extracted"
-          : "How Our Wooden-Kolhu Pure Mustard (Sarso) Oil Is Extracted",
-        summary:
-          "Blooming fields → seed harvesting → triple cleaning → wooden kolhu cold pressing → natural gravity settling → sealed bottle.",
-        scenes: [
-          {
-            stepNumber: "01",
-            title: isSesameOil
-              ? "Clean White Sesame Farms"
-              : "Blooming Yellow Mustard Fields",
-            subtitle: isSesameOil
-              ? "Pure Desi Safed Til Crop"
-              : "Fertile Punjab Sarson Fields",
-            caption: isSesameOil
-              ? "Pure white sesame crops grown naturally in clean Pakistani fields for high natural Vitamin E and sesamol."
-              : "Vibrant golden sarson (mustard) fields blooming across rural Punjab — harvested at peak oil richness.",
-            image: isSesameOil
-              ? "/images/process/seeds-2-chia.jpg"
-              : "/images/process/mustard-1-field.jpg",
-            motion: "zoom-in",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "02",
-            title: "Seed Harvesting & Sun-Drying",
-            subtitle: "Peak-Maturity Oil Seeds",
-            caption:
-              "Mature seed pods are harvested and sun-dried naturally to bring moisture to the ideal cold-pressing level.",
-            image: isSesameOil
-              ? "/images/process/seeds-2-chia.jpg"
-              : "/images/process/mustard-1-field.jpg",
-            motion: "pan-right",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "03",
-            title: "Triple Seed Cleaning",
-            subtitle: "Zero Dust, Zero Stones",
-            caption:
-              "Seeds are thoroughly sifted and cleaned so only pure, whole oil seeds enter the wooden press.",
-            image: "/images/process/seeds-2-chia.jpg",
-            motion: "pan-left",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "04",
-            title: "Wooden Kolhu Cold-Pressing",
-            subtitle: "Slow Low-Heat Extraction",
-            caption:
-              "Crushed slowly in a traditional wooden kolhu without high heat or hexane solvents — locking in pungent aroma and Omega-3.",
-            image: "/images/process/chakki-kolhu.jpg",
-            motion: "zoom-in",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "05",
-            title: "Natural Gravity Settling",
-            subtitle: "Zero Chemical Refining or Bleaching",
-            caption:
-              "Allowed to settle naturally in clean vessels for pure golden clarity with zero mineral oil mixing.",
-            image: finalImg,
-            motion: "pan-right",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "06",
-            title: "Leakproof Sealed Elaris Bottle",
-            subtitle: "Pure Cooking & Massage Oil",
-            caption:
-              "Packed fresh in food-grade sealed bottles and delivered nationwide across Pakistan.",
-            image: finalImg,
-            motion: "zoom-out",
-            durationMs: 4000,
-          },
-        ],
-      };
-    }
-
-    if (isAtta) {
-      return {
-        eyebrow: "FIELD-TO-CHAKKI • 6-STAGE PROCESS",
-        headline: "How Our Stone-Ground Khalis Chakki Atta Is Milled",
-        summary:
-          "Golden wheat fields → grain harvesting → washing & triple cleaning → slow stone chakki grinding → whole-grain bran check → fresh bag.",
-        scenes: [
-          {
-            stepNumber: "01",
-            title: "Golden Desi Wheat Fields",
-            subtitle: "Sun-Ripened Farm Harvest",
-            caption:
-              "Pure desi wheat grown in fertile Pakistani soil and ripened naturally under golden spring sunshine.",
-            image: "/images/process/wheat-1-field.jpg",
-            motion: "zoom-in",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "02",
-            title: "Grain Harvesting & Selection",
-            subtitle: "Plump Whole Wheat Grains",
-            caption:
-              "Selected full-bodied desi wheat grains chosen specifically for soft, aromatic everyday rotis.",
-            image: "/images/process/wheat-1-field.jpg",
-            motion: "pan-right",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "03",
-            title: "Triple Cleaning & Washing",
-            subtitle: "100% Stone-Free & Dust-Free",
-            caption:
-              "Every batch of wheat is thoroughly washed, cleaned, and sun-dried before reaching the stone mill.",
-            image: "/images/process/seeds-2-chia.jpg",
-            motion: "pan-left",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "04",
-            title: "Slow Stone Chakki Grinding",
-            subtitle: "Cool-Milled Traditional Process",
-            caption:
-              "Ground slowly between traditional stones so the flour stays cool and natural wheat nutrients never burn.",
-            image: "/images/process/chakki-kolhu.jpg",
-            motion: "zoom-in",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "05",
-            title: "Whole-Grain Bran Preserved",
-            subtitle: "Zero Maida, Zero Chemical Bleach",
-            caption:
-              "Natural choker (bran fiber) and wheat germ stay intact — keeping rotis soft, filling, and easy to digest.",
-            image: finalImg,
-            motion: "pan-right",
-            durationMs: 4000,
-          },
-          {
-            stepNumber: "06",
-            title: "Freshly Packed Elaris Atta Bag",
-            subtitle: "5kg & 10kg Hygienic Family Bags",
-            caption:
-              "Milled in fresh batches and packed immediately for fast delivery to your doorstep.",
-            image: finalImg,
-            motion: "zoom-out",
-            durationMs: 4000,
-          },
-        ],
-      };
-    }
-
-    // Desi Shakkar & Desi Gurr — EXACT 6 STAGES REQUESTED BY USER:
-    // 1. Sugarcane growing -> 2. Cutting -> 3. Juice extraction -> 4. Boiling in big karaha -> 5. Gurr slices / Shakkar rubbing -> 6. Sealed Pack!
-    const isGurr = product.slug.includes("gur");
+    const isGurr = slug.includes("gur");
     return {
       eyebrow: "SUGARCANE-TO-PACK • 6-STAGE PROCESS",
       headline: isGurr
@@ -568,80 +1399,70 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 6. Seeds (Moringa, Chia, White Sesame, Pumpkin Seeds) — 6 Complete Stages
-  if (product.categorySlug === "seeds") {
-    const isMoringa = product.slug.includes("moringa");
+  // ===================== 6. SEEDS (EACH SEED 100% ITS OWN — ZERO CROSSOVER!) =====================
+  if (slug === "moringa-powder") {
     return {
-      eyebrow: "FARM-TO-SUPERFOOD • 6-STAGE PROCESS",
-      headline: `How Our ${product.title.split("|")[0].trim()} Is Prepared`,
+      eyebrow: "MORINGA POWDER • 6-STAGE PROCESS",
+      headline: "How Our Shade-Dried Moringa (Sohanjna) Powder Is Made",
       summary:
-        "Organic cultivation → hand harvesting → natural shade-drying → gentle milling / sifting → purity check → airtight pack.",
+        "Organic Moringa trees → young green leaf picking → clean washing → natural shade-drying → fine stone milling → airtight jar.",
       scenes: [
         {
           stepNumber: "01",
-          title: isMoringa
-            ? "Organic Moringa (Sohanjna) Groves"
-            : "Clean Chemical-Free Seed Farms",
-          subtitle: "Natural Sun & Fertile Soil",
-          caption: isMoringa
-            ? "Tender organic Moringa trees grown naturally without synthetic sprays for maximum chlorophyll and iron."
-            : "Nutrient-rich superfood crops cultivated cleanly for peak Omega-3, zinc, calcium, and plant protein.",
+          title: "Organic Moringa (Sohanjna) Groves",
+          subtitle: "Chemical-Free Green Trees",
+          caption:
+            "Tender organic Moringa trees grown naturally without synthetic sprays for maximum chlorophyll and iron.",
           image: "/images/process/seeds-1-moringa.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: isMoringa
-            ? "Hand-Picking Fresh Green Leaves"
-            : "Peak-Maturity Seed Harvesting",
-          subtitle: "Selected Young & Potent Harvest",
-          caption: isMoringa
-            ? "Only young, vibrant green Moringa leaves are hand-picked and washed cleanly — zero woody stems."
-            : "Mature seeds are harvested cleanly at full nutritional ripeness.",
+          title: "Hand-Picking Young Green Leaves",
+          subtitle: "100% Pure Leaf — Zero Woody Stems",
+          caption:
+            "Only vibrant young Moringa leaves are hand-picked and washed cleanly to ensure smooth, potent nutrition.",
           image: "/images/process/seeds-1-moringa.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "03",
-          title: "Natural Shade-Drying",
-          subtitle: "Vitamins & Chlorophyll Protected",
+          title: "Gentle Natural Shade-Drying",
+          subtitle: "Chlorophyll & Vitamins Locked In",
           caption:
-            "Gently shade-dried away from harsh heat so natural color, antioxidants, and healthy oils stay intact.",
-          image: "/images/process/seeds-2-chia.jpg",
+            "Dried slowly in clean shaded trays away from harsh sunlight so vibrant green color and antioxidants stay intact.",
+          image: "/images/process/seeds-1-moringa.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
         {
           stepNumber: "04",
-          title: isMoringa
-            ? "Fine Low-Heat Stone Milling"
-            : "Triple-Cleaning & Fine Sifting",
-          subtitle: "100% Stone-Free & Dust-Free",
-          caption: isMoringa
-            ? "Finely stone-milled into silky green leaf powder that blends effortlessly in water, smoothies, and tea."
-            : "Triple-sifted and cleaned to export grade — zero grit, stones, or impurities.",
-          image: "/images/process/seeds-2-chia.jpg",
+          title: "Fine Cool Stone Milling",
+          subtitle: "Silky Easy-Mix Leaf Powder",
+          caption:
+            "Finely milled at low heat into smooth green superfood powder that mixes effortlessly in water, smoothies, and tea.",
+          image: "/images/products/moringa-powder.webp",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "05",
-          title: "Purity & Freshness Check",
-          subtitle: "Zero Fillers, Zero Preservatives",
+          title: "Vibrant Color & Purity Check",
+          subtitle: "Zero Fillers or Preservatives",
           caption:
-            "Every batch is inspected for vibrant natural color, fresh aroma, and 100% single-ingredient purity.",
-          image: finalImg,
+            "Inspected for fresh green hue, pure herbal aroma, and zero additives.",
+          image: "/images/products/moringa-powder.webp",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "06",
           title: "Airtight Elaris Superfood Pack",
-          subtitle: "Daily Wellness Delivered Fresh",
+          subtitle: "100g & 250g Pure Leaf Packs",
           caption:
-            "Sealed in moisture-lock pouches and jars so every spoonful keeps its full natural power.",
+            "Sealed airtight to protect chlorophyll potency until it reaches your home.",
           image: finalImg,
           motion: "zoom-out",
           durationMs: 4000,
@@ -650,7 +1471,221 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
     };
   }
 
-  // 7. Family Packages & Hampers — 6 Complete Stages
+  if (slug === "white-sesame-seeds") {
+    return {
+      eyebrow: "WHITE SESAME (SAFED TIL) • 6-STAGE PROCESS",
+      headline: "How Our Triple-Sorted White Sesame Seeds Are Prepared",
+      summary:
+        "Clean sesame harvest → natural pod drying → gentle hulling → triple stone-free sifting → calcium-rich check → airtight pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Clean Desi Sesame Harvest",
+          subtitle: "Rich Natural Calcium & Iron",
+          caption:
+            "Pure white sesame crops harvested at full ripeness from clean Pakistani farms.",
+          image: "/images/process/sesame-white-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Natural Sun Drying & Hulling",
+          subtitle: "Creamy Pearl-White Seeds",
+          caption:
+            "Naturally dried and cleanly hulled to reveal sweet, nutty creamy-white Safed Til.",
+          image: "/images/process/sesame-white-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Triple Stone-Free Sifting",
+          subtitle: "Zero Dust or Grit",
+          caption:
+            "Passed through three fine sieving stages so every spoonful is spotless for baking, tahini, and winter laddoos.",
+          image: "/images/process/sesame-white-only.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Natural Oil & Aroma Check",
+          subtitle: "Fresh Harvest Crunch",
+          caption:
+            "Checked for fresh sweet aroma and healthy natural sesame oil richness.",
+          image: "/images/products/White-Sesame-Seeds.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Hygienic Weighing & Quality Seal",
+          subtitle: "Zero Bleaching Chemicals",
+          caption:
+            "100% natural creamy color with zero artificial whitening.",
+          image: "/images/products/White-Sesame-Seeds.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Elaris Safed Til Pack",
+          subtitle: "250g, 500g & 1kg Packs",
+          caption:
+            "Sealed fresh and delivered safely across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  if (slug === "pumpkin-seeds") {
+    return {
+      eyebrow: "PUMPKIN SEEDS • 6-STAGE PROCESS",
+      headline: "How Our Raw Green Pumpkin Seeds (Maghaz Kaddu) Are Prepared",
+      summary:
+        "Fresh ripe pumpkin harvest → seed extraction & washing → gentle hulling → crisp green kernel sorting → zinc & magnesium protection → airtight pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Fresh Ripe Pumpkin Harvest",
+          subtitle: "Nutrient-Dense Kaddu Crop",
+          caption:
+            "Plump ripe pumpkins harvested fresh to extract rich, mineral-packed seeds.",
+          image: "/images/process/pumpkin-seeds-only.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Clean Extraction & Washing",
+          subtitle: "Pure Fresh Pumpkin Seeds",
+          caption:
+            "Seeds are separated cleanly, washed free of pulp, and gently air-dried.",
+          image: "/images/process/pumpkin-seeds-only.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Precision Hulling for Green Kernels",
+          subtitle: "100% Raw Unroasted Maghaz Kaddu",
+          caption:
+            "Carefully hulled to reveal vibrant flat emerald-green pumpkin seed kernels with zero shells.",
+          image: "/images/products/Pumpkin-Seeds.webp",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Zinc & Magnesium Freshness Check",
+          subtitle: "Ideal for Seed Cycling & Snacking",
+          caption:
+            "Checked for crisp mild crunch, natural green hue, and zero oil rancidity.",
+          image: "/images/products/Pumpkin-Seeds.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Triple-Sorted Export Grade",
+          subtitle: "Zero Broken Dust or Salt",
+          caption:
+            "Whole raw kernels sorted cleanly for salads, trail mixes, and daily wellness.",
+          image: "/images/products/Pumpkin-Seeds.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Elaris Freshness Pack",
+          subtitle: "100g to 1kg Family Packs",
+          caption:
+            "Sealed airtight to keep every kernel crisp and fresh.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // Chia Seeds (ONLY product that uses seeds-2-chia.jpg!)
+  if (product.categorySlug === "seeds") {
+    return {
+      eyebrow: "CHIA SEEDS • 6-STAGE PROCESS",
+      headline: "How Our Triple-Cleaned Premium Chia Seeds Are Prepared",
+      summary:
+        "Clean chia harvest → natural drying → triple air-sifting → Omega-3 & gel-test verification → export-grade sorting → airtight pack.",
+      scenes: [
+        {
+          stepNumber: "01",
+          title: "Clean Organic Chia Harvest",
+          subtitle: "High-Fiber Superfood Crop",
+          caption:
+            "Grown cleanly for maximum soluble fiber, plant protein, and Omega-3 fatty acids.",
+          image: "/images/process/seeds-2-chia.jpg",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "02",
+          title: "Natural Sun-Curing",
+          subtitle: "Nutrient Density Preserved",
+          caption:
+            "Naturally dried to lock in natural oils and crisp seed integrity.",
+          image: "/images/process/seeds-2-chia.jpg",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "03",
+          title: "Triple-Cleaned Export Sifting",
+          subtitle: "100% Dust-Free & Stone-Free",
+          caption:
+            "Triple-cleaned through fine air-screens so every spoonful mixes cleanly in water, yogurt, and smoothies.",
+          image: "/images/process/seeds-2-chia.jpg",
+          motion: "pan-left",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "04",
+          title: "Hydration & Smooth Gel Check",
+          subtitle: "Weight Loss & Digestion Support",
+          caption:
+            "Verified to swell smoothly and evenly in water and overnight oats.",
+          image: "/images/products/chia-seeds.webp",
+          motion: "zoom-in",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "05",
+          title: "Zero Fillers or Preservatives",
+          subtitle: "100% Pure Raw Chia Beej",
+          caption:
+            "Batch-inspected for clean glossy black-and-white chia seeds.",
+          image: "/images/products/chia-seeds.webp",
+          motion: "pan-right",
+          durationMs: 4000,
+        },
+        {
+          stepNumber: "06",
+          title: "Airtight Elaris Superfood Pack",
+          subtitle: "Fresh 250g Export-Grade Pack",
+          caption:
+            "Sealed airtight and delivered nationwide across Pakistan.",
+          image: finalImg,
+          motion: "zoom-out",
+          durationMs: 4000,
+        },
+      ],
+    };
+  }
+
+  // ===================== 7. FAMILY PACKAGES & WELLNESS HAMPERS =====================
   return {
     eyebrow: "CURATED HAMPER • 6-STAGE PROCESS",
     headline: "How Your Elaris Purity Hamper Is Crafted",
@@ -689,10 +1724,10 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
       },
       {
         stepNumber: "04",
-        title: "Mountain Orchard Dry Fruits",
-        subtitle: "Crisp Fresh-Crop Nuts & Seeds",
+        title: "Fresh-Crop Dry Fruits & Seeds",
+        subtitle: "Almonds, Walnuts, Cashews & Superfoods",
         caption:
-          "Fresh-crop almonds, walnuts, cashews, pistachios, and triple-cleaned superfood seeds.",
+          "Crisp fresh-crop almonds, walnut halves, roasted cashews, and triple-cleaned wellness seeds.",
         image: "/images/process/orchard-harvest.jpg",
         motion: "zoom-in",
         durationMs: 4000,

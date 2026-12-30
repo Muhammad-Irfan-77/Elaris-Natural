@@ -64,7 +64,7 @@ export function ProductDetailClient({
   const [revSubmitting, setRevSubmitting] = useState(false);
 
   // Show the scroll-driven Farm-to-Jar process story ONLY ONCE per customer per product
-  const SEEN_PROCESS_KEY = "elaris_seen_process_v2";
+  const SEEN_PROCESS_KEY = "elaris_seen_process_v3";
   const [showProcessStory, setShowProcessStory] = useState(false);
   const [processChecked, setProcessChecked] = useState(false);
 
