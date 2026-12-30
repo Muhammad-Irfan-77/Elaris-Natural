@@ -15,8 +15,8 @@ import {
   Star,
   Truck,
 } from "lucide-react";
+import { AppleProductScrollStory } from "@/components/AppleProductScrollStory";
 import { getVariantScaleClass, ProductCard } from "@/components/ProductCard";
-import { ProductProcessVideo } from "@/components/ProductProcessVideo";
 import { useStore } from "@/context/StoreContext";
 import {
   buildWhatsAppOrderUrl,
@@ -116,8 +116,23 @@ export function ProductDetailClient({
     }
   };
 
+  const scrollToBuyBox = () => {
+    const el = document.getElementById("product-buy-box");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div>
+      {/* Apple-Style Top Scroll-Driven Farm-to-Jar Product Assembly */}
+      <AppleProductScrollStory
+        product={product}
+        onSkipToBuy={scrollToBuyBox}
+      />
+
+      <div
+        id="product-buy-box"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-10 scroll-mt-20"
+      >
       <nav className="text-xs text-brand-muted mb-6 flex flex-wrap items-center gap-2">
         <Link href="/" className="hover:text-brand-emerald">
           Home
@@ -383,9 +398,6 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      {/* Complete Farm-to-Jar Manufacturing Process Video */}
-      <ProductProcessVideo product={product} />
-
       {/* Product Tabs */}
       <div className="mt-14 border-t border-brand-border pt-8">
         <div className="flex gap-6 border-b border-brand-border mb-6">
@@ -574,6 +586,7 @@ export function ProductDetailClient({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
