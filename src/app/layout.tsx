@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   description:
     "Shop 100% pure Karak Sidr Honey, Bilona Cow & Buffalo Desi Ghee, unrefined Brown Sugar (Shakkar), and chemical-free Organic Gur across Pakistan.",
   icons: {
-    icon: "/images/elaris-logo.jpg",
+    icon: "/images/logos/Elaris_Logo_Seal_Transparent.png",
+    apple: "/images/logos/Elaris_Logo_Seal_Transparent.png",
   },
 };
 

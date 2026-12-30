@@ -15,14 +15,11 @@ export function Footer() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <Link
-              href="/"
-              className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-lg border border-brand-gold/60 mb-4"
-            >
+            <Link href="/" className="inline-block mb-4">
               <img
-                src="/images/elaris-logo.jpg"
+                src="/images/logos/Elaris_Logo_Footer_Light_Transparent.png"
                 alt="Elaris Naturals"
-                className="h-12 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </Link>
             <p className="text-xs leading-relaxed text-brand-cream/85">
@@ -156,13 +153,13 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-white/10 border border-brand-gold/30 text-[11px] font-medium">
-                Cash on Delivery
+                Direct WhatsApp Order
               </span>
               <span className="px-3 py-1 rounded-full bg-white/10 border border-brand-gold/30 text-[11px] font-medium">
-                Bank Transfer
+                100% Pure &amp; Lab Tested
               </span>
               <span className="px-3 py-1 rounded-full bg-white/10 border border-brand-gold/30 text-[11px] font-medium">
-                Cards / JazzCash / Easypaisa
+                Nationwide Delivery
               </span>
             </div>
           </div>

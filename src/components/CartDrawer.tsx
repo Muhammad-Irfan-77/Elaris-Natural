@@ -199,7 +199,7 @@ export function CartDrawer() {
               </span>
             </div>
             <p className="text-[11px] text-brand-muted">
-              Cash on Delivery, Bank Transfer &amp; Online Payments available at checkout.
+              Direct WhatsApp Order — Fast nationwide delivery across Pakistan.
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               <Link
@@ -212,9 +212,9 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="text-center py-3 rounded-md bg-brand-emerald hover:bg-brand-emerald-dark text-brand-cream font-semibold text-xs uppercase tracking-wider transition"
+                className="text-center py-3 rounded-md bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-xs uppercase tracking-wider transition"
               >
-                Checkout
+                Order on WhatsApp
               </Link>
             </div>
           </div>

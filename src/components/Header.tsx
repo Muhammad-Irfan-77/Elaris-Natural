@@ -85,8 +85,8 @@ export function Header() {
         </div>
       )}
 
-      {/* Crisp White Logo & Action Bar (seamlessly matches white-bg Elaris logo) */}
-      <div className="bg-white">
+      {/* Cream Logo & Action Bar (seamlessly matches page #FDFAF2 with transparent finalized logo) */}
+      <div className="bg-brand-ivory">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-[72px] sm:h-[84px] gap-4">
             <div className="flex items-center gap-2.5">
@@ -100,9 +100,14 @@ export function Header() {
               </button>
               <Link href="/" className="flex items-center shrink-0">
                 <img
-                  src="/images/elaris-logo.jpg"
+                  src="/images/logos/Elaris_Logo_Wordmark_Transparent.png"
                   alt="Elaris Naturals"
-                  className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+                  className="sm:hidden h-10 w-auto object-contain"
+                />
+                <img
+                  src="/images/logos/Elaris_Logo_Header_Transparent.png"
+                  alt="Elaris Naturals"
+                  className="hidden sm:block h-14 md:h-16 w-auto object-contain"
                 />
               </Link>
             </div>
@@ -285,9 +290,9 @@ export function Header() {
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="relative w-72 max-w-[85vw] bg-brand-ivory h-full shadow-2xl flex flex-col border-r border-brand-gold/40">
-            <div className="flex items-center justify-between px-4 py-3.5 bg-white border-b-2 border-brand-gold">
+            <div className="flex items-center justify-between px-4 py-3.5 bg-brand-ivory border-b-2 border-brand-gold">
               <img
-                src="/images/elaris-logo.jpg"
+                src="/images/logos/Elaris_Logo_Wordmark_Transparent.png"
                 alt="Elaris Naturals"
                 className="h-10 w-auto object-contain"
               />

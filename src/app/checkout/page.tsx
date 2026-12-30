@@ -3,46 +3,26 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Banknote,
+  Check,
   CheckCircle2,
-  CreditCard,
-  Landmark,
+  Copy,
   MessageCircle,
   ShieldCheck,
-  Smartphone,
+  Truck,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { buildWhatsAppOrderUrl, formatPKR, STORE_CONFIG } from "@/lib/format";
-import type { JazzCashChannel } from "@/lib/jazzcash";
-import type { CreateOrderResult, PaymentMethodId } from "@/types/store";
+import {
+  buildFormattedWhatsAppOrderMessage,
+  buildWhatsAppOrderUrl,
+  formatPKR,
+  STORE_CONFIG,
+} from "@/lib/format";
 
-interface JazzCashInitiateResponse {
-  success: boolean;
-  configured?: boolean;
-  env?: "sandbox" | "live";
-  orderNumber?: string;
-  total?: number;
-  gatewayUrl?: string;
-  fields?: Record<string, string>;
-  returnUrl?: string;
-  message?: string;
-}
-
-function submitPostForm(url: string, fields: Record<string, string>) {
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = url;
-
-  Object.entries(fields).forEach(([key, value]) => {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = key;
-    input.value = value;
-    form.appendChild(input);
-  });
-
-  document.body.appendChild(form);
-  form.submit();
+interface CompletedWhatsAppOrder {
+  orderRef: string;
+  total: number;
+  message: string;
+  whatsappUrl: string;
 }
 
 export default function CheckoutPage() {
@@ -59,16 +39,9 @@ export default function CheckoutPage() {
   const [couponCode, setCouponCode] = useState("");
   const [discount, setDiscount] = useState(0);
   const [couponMsg, setCouponMsg] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("cod");
-  const [jazzCashChannel, setJazzCashChannel] =
-    useState<JazzCashChannel>("hosted");
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [orderResult, setOrderResult] = useState<CreateOrderResult | null>(
-    null
-  );
-  const [jazzCashPendingSetup, setJazzCashPendingSetup] =
-    useState<JazzCashInitiateResponse | null>(null);
+  const [completedOrder, setCompletedOrder] =
+    useState<CompletedWhatsAppOrder | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const discountedSubtotal = Math.max(0, cartSubtotal - discount);
   const shippingFee =
@@ -80,202 +53,142 @@ export default function CheckoutPage() {
 
   const applyCoupon = async () => {
     if (!couponCode.trim()) return;
-    const res = await fetch("/api/coupons", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: couponCode, subtotal: cartSubtotal }),
-    });
-    const data = (await res.json()) as {
-      valid: boolean;
-      discount: number;
-      message: string;
-    };
-    setDiscount(data.valid ? data.discount : 0);
-    setCouponMsg(data.message);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg("");
-    setSubmitting(true);
-
-    const customerPayload = {
-      firstName,
-      lastName,
-      email: email || "customer@elarisnaturals.com",
-      phone,
-      address,
-      city,
-      postalCode,
-      notes,
-    };
-
     try {
-      if (paymentMethod === "jazzcash") {
-        const res = await fetch("/api/jazzcash/initiate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            customer: customerPayload,
-            items: cart,
-            paymentMethod: "jazzcash",
-            channel: jazzCashChannel,
-            couponCode: discount > 0 ? couponCode : undefined,
-          }),
-        });
-        const data = (await res.json()) as JazzCashInitiateResponse;
-        if (!res.ok || !data.success) {
-          setErrorMsg(
-            data.message || "Failed to connect with JazzCash gateway."
-          );
-          return;
-        }
-
-        if (data.configured && data.gatewayUrl && data.fields) {
-          submitPostForm(data.gatewayUrl, data.fields);
-          return;
-        }
-
-        setJazzCashPendingSetup(data);
-        clearCart();
-        return;
-      }
-
-      const res = await fetch("/api/orders", {
+      const res = await fetch("/api/coupons", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customer: customerPayload,
-          items: cart,
-          paymentMethod,
-          couponCode: discount > 0 ? couponCode : undefined,
-        }),
+        body: JSON.stringify({ code: couponCode, subtotal: cartSubtotal }),
       });
-
-      const data = (await res.json()) as CreateOrderResult;
-      if (!res.ok || !data.success) {
-        setErrorMsg(data.message || "Could not place order. Please try again.");
-        return;
-      }
-
-      setOrderResult(data);
-      clearCart();
+      const data = (await res.json()) as {
+        valid: boolean;
+        discount: number;
+        message: string;
+      };
+      setDiscount(data.valid ? data.discount : 0);
+      setCouponMsg(data.message);
     } catch {
-      setErrorMsg("Network error while placing order. Please try again.");
-    } finally {
-      setSubmitting(false);
+      setCouponMsg("Could not check coupon right now.");
     }
   };
 
-  if (jazzCashPendingSetup) {
-    const waUrl = buildWhatsAppOrderUrl(
-      `Assalam-o-Alaikum! I placed Order #${jazzCashPendingSetup.orderNumber} (${formatPKR(jazzCashPendingSetup.total || grandTotal)}) via JazzCash/Card.`
-    );
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || "Customer";
+    const orderRef = `ELR-${Math.floor(100000 + Math.random() * 900000)}`;
+
+    const message = buildFormattedWhatsAppOrderMessage({
+      orderRef,
+      items: cart,
+      subtotal: cartSubtotal,
+      discount,
+      couponCode: discount > 0 ? couponCode : undefined,
+      shippingFee,
+      grandTotal,
+      customer: {
+        fullName,
+        phone: phone.trim(),
+        city: city.trim(),
+        address: address.trim(),
+        postalCode: postalCode.trim() || undefined,
+        email: email.trim() || undefined,
+        notes: notes.trim() || undefined,
+      },
+    });
+
+    const whatsappUrl = buildWhatsAppOrderUrl(message);
+
+    setCompletedOrder({
+      orderRef,
+      total: grandTotal,
+      message,
+      whatsappUrl,
+    });
+    clearCart();
+
+    // Open WhatsApp immediately with the formatted order template
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const handleCopyMessage = async () => {
+    if (!completedOrder) return;
+    try {
+      await navigator.clipboard.writeText(completedOrder.message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  if (completedOrder) {
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-14">
-        <div className="border-2 border-brand-gold rounded-2xl p-8 bg-white shadow-lg space-y-4">
-          <CheckCircle2 className="w-12 h-12 text-brand-emerald mx-auto" />
-          <h1 className="font-serif text-2xl font-bold text-center text-brand-emerald">
-            Order #{jazzCashPendingSetup.orderNumber} Created (JazzCash Setup Pending)
-          </h1>
-          <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            {jazzCashPendingSetup.message}
-          </p>
-          <div className="p-4 rounded-xl bg-brand-surface border border-brand-border text-xs space-y-1.5 font-mono">
-            <p className="font-sans font-bold text-brand-ink">
-              Add these keys to your <code>.env.local</code> file to redirect
-              live to JazzCash:
-            </p>
-            <p>JAZZCASH_ENV=sandbox (or live)</p>
-            <p>JAZZCASH_MERCHANT_ID=your_merchant_id</p>
-            <p>JAZZCASH_PASSWORD=your_password</p>
-            <p>JAZZCASH_INTEGRITY_SALT=your_integrity_salt</p>
-            <p className="pt-1 font-sans text-brand-muted">
-              Register Return URL in JazzCash Portal:{" "}
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="border-2 border-brand-gold/60 rounded-2xl p-6 sm:p-8 bg-white shadow-xl space-y-5">
+          <div className="text-center space-y-2">
+            <CheckCircle2 className="w-14 h-14 text-[#25D366] mx-auto" />
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald">
+              Order Ready on WhatsApp!
+            </h1>
+            <p className="text-sm text-brand-muted">
+              Order Reference:{" "}
               <strong className="text-brand-emerald">
-                {jazzCashPendingSetup.returnUrl}
+                #{completedOrder.orderRef}
+              </strong>{" "}
+              • Total:{" "}
+              <strong className="text-brand-emerald">
+                {formatPKR(completedOrder.total)}
               </strong>
             </p>
+            <p className="text-xs text-brand-muted">
+              Please tap <strong>Send</strong> inside WhatsApp to confirm your
+              order with our team ({STORE_CONFIG.whatsappDisplay}).
+            </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
+
+          {/* Order Message Preview */}
+          <div className="rounded-xl bg-brand-surface border border-brand-border p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-emerald">
+                WhatsApp Order Message
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyMessage}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-emerald hover:text-brand-gold-dark transition"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-brand-green" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    Copy Message
+                  </>
+                )}
+              </button>
+            </div>
+            <pre className="whitespace-pre-wrap font-sans text-xs text-brand-ink leading-relaxed max-h-64 overflow-y-auto">
+              {completedOrder.message}
+            </pre>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
             <a
-              href={waUrl}
+              href={completedOrder.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white text-xs font-bold uppercase"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-bold uppercase tracking-wider shadow-md transition"
             >
               <MessageCircle className="w-4 h-4" />
-              Confirm on WhatsApp
+              Open WhatsApp Again
             </a>
             <Link
               href="/collections/all"
-              className="gold-btn px-6 py-3 rounded-full text-xs font-bold uppercase"
-            >
-              Continue Shopping
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (orderResult) {
-    const waConfirmUrl = buildWhatsAppOrderUrl(
-      `Assalam-o-Alaikum! I just placed Order #${orderResult.orderNumber} (${formatPKR(orderResult.total)}) on ${STORE_CONFIG.name}.`
-    );
-
-    return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-14">
-        <div className="border-2 border-brand-gold/50 rounded-2xl p-8 bg-white shadow-lg text-center space-y-5">
-          <CheckCircle2 className="w-14 h-14 text-brand-green mx-auto" />
-          <h1 className="font-serif text-2xl font-bold text-brand-emerald">
-            Thank You! Order Confirmed
-          </h1>
-          <p className="text-sm text-brand-muted">
-            Order Number:{" "}
-            <strong className="text-brand-emerald">
-              #{orderResult.orderNumber}
-            </strong>
-          </p>
-          <div className="p-4 rounded-lg bg-brand-surface border border-brand-border text-sm space-y-1.5 text-left">
-            <p>
-              <strong>Total Payable:</strong> {formatPKR(orderResult.total)}
-            </p>
-            <p>
-              <strong>Payment Method:</strong>{" "}
-              {orderResult.paymentMethod === "cod"
-                ? "Cash on Delivery (COD)"
-                : orderResult.paymentMethod === "bank_transfer"
-                ? "Direct Bank Transfer / JazzCash / Easypaisa"
-                : "Online Card / Wallet Gateway"}
-            </p>
-            <p className="text-xs text-brand-muted pt-1">
-              {orderResult.message}
-            </p>
-          </div>
-
-          {orderResult.paymentRedirectUrl && (
-            <a
-              href={orderResult.paymentRedirectUrl}
-              className="gold-btn inline-block w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider"
-            >
-              Complete Online Payment Now
-            </a>
-          )}
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-            <a
-              href={waConfirmUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white text-xs font-bold uppercase"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Confirm on WhatsApp
-            </a>
-            <Link
-              href="/collections/all"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-full border border-brand-border text-brand-ink text-xs font-bold uppercase"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-brand-border text-brand-ink hover:bg-brand-surface text-xs font-bold uppercase tracking-wider transition"
             >
               Continue Shopping
             </Link>
@@ -292,8 +205,8 @@ export default function CheckoutPage() {
           Your cart is empty
         </h1>
         <p className="text-sm text-brand-muted">
-          Add Pure Honey, Desi Ghee, Brown Sugar, or Organic Gur before checking
-          out.
+          Add Pure Honey, Desi Ghee, Dry Fruits, Dates, or Organic Foods before
+          ordering on WhatsApp.
         </p>
         <Link
           href="/collections/all"
@@ -307,9 +220,15 @@ export default function CheckoutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <h1 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald uppercase tracking-wide mb-6">
-        Checkout
-      </h1>
+      <div className="mb-6">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald uppercase tracking-wide">
+          WhatsApp Order Checkout
+        </h1>
+        <p className="text-xs sm:text-sm text-brand-muted mt-1">
+          Enter your delivery details below — your complete order will open
+          directly in WhatsApp for instant confirmation.
+        </p>
+      </div>
 
       <form
         onSubmit={handleSubmit}
@@ -318,15 +237,16 @@ export default function CheckoutPage() {
         <div className="lg:col-span-7 space-y-6">
           <div className="border border-brand-border rounded-2xl p-6 bg-white space-y-4 shadow-sm">
             <h2 className="text-sm font-bold uppercase tracking-wider text-brand-emerald">
-              1. Delivery Details (Pakistan)
+              Delivery Details (Pakistan)
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-brand-muted mb-1">
-                  First Name
+                  First Name *
                 </label>
                 <input
+                  required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="First name"
@@ -335,13 +255,12 @@ export default function CheckoutPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-brand-muted mb-1">
-                  Last Name *
+                  Last Name
                 </label>
                 <input
-                  required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  placeholder="Full / Last name"
+                  placeholder="Last name"
                   className="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-lg"
                 />
               </div>
@@ -422,138 +341,28 @@ export default function CheckoutPage() {
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Delivery instructions..."
+                placeholder="Any delivery timing or gift instructions..."
                 className="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-lg"
               />
             </div>
           </div>
 
-          <div className="border border-brand-border rounded-2xl p-6 bg-white space-y-3 shadow-sm">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-brand-emerald mb-2">
-              2. Payment Method
-            </h2>
-
-            <label
-              className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition ${
-                paymentMethod === "cod"
-                  ? "border-brand-gold bg-brand-surface"
-                  : "border-brand-border"
-              }`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                checked={paymentMethod === "cod"}
-                onChange={() => setPaymentMethod("cod")}
-                className="mt-1"
-              />
-              <Banknote className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-bold text-brand-ink">
-                  Cash on Delivery (COD)
-                </p>
-                <p className="text-xs text-brand-muted">
-                  Pay cash when your parcel arrives at your doorstep (2–4 days).
-                </p>
-              </div>
-            </label>
-
-            <div
-              className={`p-4 rounded-xl border transition ${
-                paymentMethod === "jazzcash"
-                  ? "border-brand-gold bg-brand-surface"
-                  : "border-brand-border"
-              }`}
-            >
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  checked={paymentMethod === "jazzcash"}
-                  onChange={() => setPaymentMethod("jazzcash")}
-                  className="mt-1"
-                />
-                <CreditCard className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-bold text-brand-ink">
-                      JazzCash — Visa / Mastercard &amp; Mobile Wallet
-                    </p>
-                    <span className="px-2 py-0.5 rounded-full bg-brand-emerald text-brand-gold-light text-[10px] font-bold">
-                      VISA • MASTERCARD • JAZZCASH
-                    </span>
-                  </div>
-                  <p className="text-xs text-brand-muted mt-0.5">
-                    Pay directly using any Visa / Mastercard debit/credit card
-                    or your JazzCash Mobile Account via encrypted gateway.
-                  </p>
-                </div>
-              </label>
-
-              {paymentMethod === "jazzcash" && (
-                <div className="mt-3 pl-7 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {(
-                    [
-                      {
-                        id: "hosted",
-                        label: "All Channels (Card + Wallet)",
-                        icon: CreditCard,
-                      },
-                      {
-                        id: "card",
-                        label: "Visa / Mastercard Card",
-                        icon: CreditCard,
-                      },
-                      {
-                        id: "mwallet",
-                        label: "JazzCash Mobile Account",
-                        icon: Smartphone,
-                      },
-                    ] as const
-                  ).map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setJazzCashChannel(opt.id)}
-                      className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition ${
-                        jazzCashChannel === opt.id
-                          ? "bg-brand-emerald text-brand-gold-light border-brand-gold"
-                          : "bg-white text-brand-ink border-brand-border hover:border-brand-emerald"
-                      }`}
-                    >
-                      <opt.icon className="w-3.5 h-3.5 shrink-0" />
-                      <span>{opt.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+          <div className="border border-brand-gold/40 rounded-2xl p-5 bg-brand-surface flex items-start gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+              <MessageCircle className="w-5 h-5" />
             </div>
-
-            <label
-              className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition ${
-                paymentMethod === "bank_transfer"
-                  ? "border-brand-gold bg-brand-surface"
-                  : "border-brand-border"
-              }`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                checked={paymentMethod === "bank_transfer"}
-                onChange={() => setPaymentMethod("bank_transfer")}
-                className="mt-1"
-              />
-              <Landmark className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-bold text-brand-ink">
-                  Direct Bank Transfer / Easypaisa
-                </p>
-                <p className="text-xs text-brand-muted">
-                  IBAN / account details shared on confirmation for fast
-                  dispatch.
-                </p>
-              </div>
-            </label>
+            <div>
+              <p className="text-sm font-bold text-brand-emerald">
+                Direct WhatsApp Confirmation
+              </p>
+              <p className="text-xs text-brand-muted mt-0.5 leading-relaxed">
+                No advance card payment required online. Clicking{" "}
+                <strong>Send Order on WhatsApp</strong> prepares your formatted
+                order receipt and sends it directly to{" "}
+                <strong>{STORE_CONFIG.whatsappDisplay}</strong> for fast
+                dispatch across Pakistan.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -635,27 +444,23 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {errorMsg && (
-              <p className="text-xs text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200">
-                {errorMsg}
-              </p>
-            )}
-
             <button
               type="submit"
-              disabled={submitting}
-              className="gold-btn w-full py-4 rounded-full font-bold text-xs uppercase tracking-wider transition disabled:opacity-60"
+              className="w-full py-4 rounded-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition"
             >
-              {submitting
-                ? "Processing..."
-                : paymentMethod === "jazzcash"
-                ? "Pay Securely with JazzCash / Card"
-                : "Complete Order"}
+              <MessageCircle className="w-4 h-4" />
+              Send Order on WhatsApp
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-brand-muted">
-              <ShieldCheck className="w-4 h-4 text-brand-emerald" />
-              100% Purity Guarantee • 7-Day Easy Return
+            <div className="flex items-center justify-center gap-4 text-[11px] text-brand-muted">
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-brand-emerald" />
+                100% Pure
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Truck className="w-3.5 h-3.5 text-brand-emerald" />
+                2–4 Days Delivery
+              </span>
             </div>
           </div>
         </div>

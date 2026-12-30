@@ -20,6 +20,7 @@ import { AppleProductScrollStory } from "@/components/AppleProductScrollStory";
 import { getVariantScaleClass, ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/context/StoreContext";
 import {
+  buildSingleProductWhatsAppMessage,
   buildWhatsAppOrderUrl,
   calcDiscountPercent,
   formatPKR,
@@ -118,7 +119,12 @@ export function ProductDetailClient({
     ? getVariantScaleClass(selectedVariant.label)
     : "";
 
-  const whatsappMessage = `Assalam-o-Alaikum! I want to order:\n*${product.title}*\nPack: ${selectedVariant?.label}\nQuantity: ${quantity}\nPrice: ${formatPKR(currentPrice * quantity)}`;
+  const whatsappMessage = buildSingleProductWhatsAppMessage({
+    title: product.title,
+    variantLabel: selectedVariant?.label || "Standard",
+    quantity,
+    unitPrice: currentPrice,
+  });
   const whatsappUrl = buildWhatsAppOrderUrl(whatsappMessage);
 
   const handleBuyNow = () => {
@@ -414,7 +420,7 @@ export function ProductDetailClient({
                 onClick={handleBuyNow}
                 className="py-3.5 px-5 rounded-md bg-brand-ink hover:bg-black disabled:bg-gray-300 disabled:text-gray-600 text-white font-bold text-xs uppercase tracking-wider transition"
               >
-                {isCurrentInStock ? "Buy It Now (COD / Card)" : "Currently Out of Stock"}
+                {isCurrentInStock ? "Proceed to WhatsApp Checkout" : "Currently Out of Stock"}
               </button>
 
               <a
