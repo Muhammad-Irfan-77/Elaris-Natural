@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { PRODUCTS } from "@/data/catalog";
 import { formatPKR, STORE_CONFIG } from "@/lib/format";
 
 export function CartDrawer() {
@@ -12,6 +13,7 @@ export function CartDrawer() {
     isCartOpen,
     closeCart,
     updateQuantity,
+    changeCartVariant,
     removeFromCart,
     cartSubtotal,
     amountToFreeShipping,
@@ -87,7 +89,15 @@ export function CartDrawer() {
               </Link>
             </div>
           ) : (
-            cart.map((item) => (
+            cart.map((item) => {
+              const variants =
+                item.availableVariants && item.availableVariants.length > 0
+                  ? item.availableVariants
+                  : PRODUCTS.find(
+                      (p) => p.id === item.productId || p.slug === item.slug
+                    )?.variants || [];
+
+              return (
               <div
                 key={item.variantId}
                 className="flex gap-3 pb-4 border-b border-brand-border"
@@ -99,15 +109,42 @@ export function CartDrawer() {
                 />
                 <div className="flex-1 min-w-0">
                   <Link
-                    href={`/products/${item.slug}`}
+                    href={`/products/${item.slug}?variant=${encodeURIComponent(item.variantId)}`}
                     onClick={closeCart}
                     className="text-xs font-semibold text-brand-ink hover:text-brand-emerald line-clamp-2"
                   >
                     {item.title}
                   </Link>
-                  <p className="text-[11px] text-brand-muted mt-0.5">
-                    {item.variantLabel}
-                  </p>
+                  {variants.length > 1 ? (
+                    <div className="mt-1.5">
+                      <label className="sr-only">Change size</label>
+                      <select
+                        value={item.variantId}
+                        onChange={(e) => {
+                          const chosen = variants.find(
+                            (v) => v.id === e.target.value
+                          );
+                          if (chosen) changeCartVariant(item.variantId, chosen);
+                        }}
+                        className="w-full max-w-[200px] text-[11px] font-semibold text-brand-emerald bg-brand-surface border border-brand-gold/60 rounded px-2 py-1 focus:outline-none focus:border-brand-emerald"
+                      >
+                        {variants.map((v) => (
+                          <option
+                            key={v.id}
+                            value={v.id}
+                            disabled={!v.inStock}
+                          >
+                            {v.label} — {formatPKR(v.price)}
+                            {!v.inStock ? " (Out of Stock)" : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-brand-muted mt-0.5">
+                      {item.variantLabel}
+                    </p>
+                  )}
                   <p className="text-sm font-bold text-brand-emerald mt-1">
                     {formatPKR(item.price)}
                   </p>
@@ -148,7 +185,8 @@ export function CartDrawer() {
                   </div>
                 </div>
               </div>
-            ))
+              );
+            })
           )}
         </div>
 

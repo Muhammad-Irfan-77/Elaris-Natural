@@ -4,12 +4,14 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { PRODUCTS } from "@/data/catalog";
 import { formatPKR, STORE_CONFIG } from "@/lib/format";
 
 export default function CartPage() {
   const {
     cart,
     updateQuantity,
+    changeCartVariant,
     removeFromCart,
     cartSubtotal,
     amountToFreeShipping,
@@ -105,7 +107,15 @@ export default function CartPage() {
             </div>
 
             <div className="border border-brand-border rounded-lg divide-y divide-brand-border bg-white">
-              {cart.map((item) => (
+              {cart.map((item) => {
+                const variants =
+                  item.availableVariants && item.availableVariants.length > 0
+                    ? item.availableVariants
+                    : PRODUCTS.find(
+                        (p) => p.id === item.productId || p.slug === item.slug
+                      )?.variants || [];
+
+                return (
                 <div
                   key={item.variantId}
                   className="p-4 flex flex-col sm:flex-row sm:items-center gap-4"
@@ -117,14 +127,43 @@ export default function CartPage() {
                   />
                   <div className="flex-1 min-w-0">
                     <Link
-                      href={`/products/${item.slug}`}
+                      href={`/products/${item.slug}?variant=${encodeURIComponent(item.variantId)}`}
                       className="text-sm font-bold text-brand-ink hover:text-brand-emerald"
                     >
                       {item.title}
                     </Link>
-                    <p className="text-xs text-brand-muted mt-0.5">
-                      {item.variantLabel}
-                    </p>
+                    {variants.length > 1 ? (
+                      <div className="mt-1.5 flex items-center gap-2">
+                        <span className="text-[11px] font-semibold text-brand-muted uppercase">
+                          Size:
+                        </span>
+                        <select
+                          value={item.variantId}
+                          onChange={(e) => {
+                            const chosen = variants.find(
+                              (v) => v.id === e.target.value
+                            );
+                            if (chosen) changeCartVariant(item.variantId, chosen);
+                          }}
+                          className="text-xs font-semibold text-brand-emerald bg-brand-surface border border-brand-gold/60 rounded px-2.5 py-1 focus:outline-none focus:border-brand-emerald"
+                        >
+                          {variants.map((v) => (
+                            <option
+                              key={v.id}
+                              value={v.id}
+                              disabled={!v.inStock}
+                            >
+                              {v.label} — {formatPKR(v.price)}
+                              {!v.inStock ? " (Out of Stock)" : ""}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-brand-muted mt-0.5">
+                        {item.variantLabel}
+                      </p>
+                    )}
                     <p className="text-sm font-semibold text-brand-emerald mt-1">
                       {formatPKR(item.price)}
                     </p>
@@ -167,7 +206,8 @@ export default function CartPage() {
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

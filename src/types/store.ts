@@ -69,6 +69,7 @@ export interface CartItem {
   regularPrice: number;
   image: string;
   quantity: number;
+  availableVariants?: ProductVariant[];
 }
 
 export interface Coupon {

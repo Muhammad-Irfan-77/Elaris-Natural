@@ -13,6 +13,7 @@ interface StoreContextValue {
   closeCart: () => void;
   addToCart: (product: Product, variant?: ProductVariant, quantity?: number) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
+  changeCartVariant: (oldVariantId: string, newVariant: ProductVariant) => void;
   removeFromCart: (variantId: string) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
@@ -89,7 +90,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (existing) {
         return prev.map((i) =>
           i.variantId === selectedVariant.id
-            ? { ...i, quantity: i.quantity + quantity }
+            ? {
+                ...i,
+                quantity: i.quantity + quantity,
+                availableVariants: product.variants,
+              }
             : i
         );
       }
@@ -106,9 +111,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           price: selectedVariant.price,
           regularPrice: selectedVariant.regularPrice,
           image:
+            selectedVariant.image ||
             product.images[0] ||
             "/images/products/01-pure-beri-honey.webp",
           quantity,
+          availableVariants: product.variants,
         },
       ];
     });
@@ -123,6 +130,42 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) =>
       prev.map((i) => (i.variantId === variantId ? { ...i, quantity } : i))
     );
+  };
+
+  const changeCartVariant = (
+    oldVariantId: string,
+    newVariant: ProductVariant
+  ) => {
+    if (oldVariantId === newVariant.id) return;
+    setCart((prev) => {
+      const source = prev.find((i) => i.variantId === oldVariantId);
+      if (!source) return prev;
+      const targetExists = prev.find((i) => i.variantId === newVariant.id);
+
+      if (targetExists) {
+        return prev
+          .filter((i) => i.variantId !== oldVariantId)
+          .map((i) =>
+            i.variantId === newVariant.id
+              ? { ...i, quantity: i.quantity + source.quantity }
+              : i
+          );
+      }
+
+      return prev.map((i) =>
+        i.variantId === oldVariantId
+          ? {
+              ...i,
+              variantId: newVariant.id,
+              wcVariationId: newVariant.wcVariationId,
+              variantLabel: newVariant.label,
+              price: newVariant.price,
+              regularPrice: newVariant.regularPrice,
+              image: newVariant.image || i.image,
+            }
+          : i
+      );
+    });
   };
 
   const removeFromCart = (variantId: string) => {
@@ -176,6 +219,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         closeCart: () => setIsCartOpen(false),
         addToCart,
         updateQuantity,
+        changeCartVariant,
         removeFromCart,
         clearCart,
         toggleWishlist,
