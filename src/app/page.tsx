@@ -1,3 +1,4 @@
+
 import React from "react";
 import Link from "next/link";
 import {
@@ -88,140 +89,140 @@ export default async function HomePage() {
 
       {/* 8 Store Categories */}
       <ScrollReveal>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark flex items-center gap-1.5">
-              <Leaf className="w-3.5 h-3.5 text-brand-green" />
-              Pure Pakistani Pantry
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-1">
-              Shop By Category
-            </h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-brand-emerald to-brand-gold rounded-full mt-2" />
-          </div>
-          <Link
-            href="/collections/all"
-            className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark transition"
-          >
-            View All Products &rarr;
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {mainCategories.map((cat) => (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark flex items-center gap-1.5">
+                <Leaf className="w-3.5 h-3.5 text-brand-green" />
+                Pure Pakistani Pantry
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-1">
+                Shop By Category
+              </h2>
+              <div className="w-16 h-1 bg-gradient-to-r from-brand-emerald to-brand-gold rounded-full mt-2" />
+            </div>
             <Link
-              key={cat.slug}
-              href={`/collections/${cat.slug}`}
-              className="group relative rounded-2xl overflow-hidden border border-brand-border hover:border-brand-gold bg-white shadow-sm hover:shadow-xl transition-all duration-300"
+              href="/collections/all"
+              className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark transition"
             >
-              <div className="aspect-square overflow-hidden bg-brand-surface">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-4 border-t border-brand-border/70">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif font-bold text-sm sm:text-lg text-brand-emerald group-hover:text-brand-gold-dark transition">
-                    {cat.name}
-                  </h3>
-                  <span className="px-2.5 py-1 rounded-full bg-brand-surface border border-brand-gold/40 text-[10px] sm:text-[11px] font-bold text-brand-emerald group-hover:bg-brand-emerald group-hover:text-brand-gold-light transition shrink-0">
-                    Shop &rarr;
-                  </span>
-                </div>
-                <p className="text-xs text-brand-muted mt-1.5 line-clamp-2 hidden sm:block">
-                  {cat.description}
-                </p>
-              </div>
+              View All Products &rarr;
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* Honey & Desi Ghee Grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {mainCategories.map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/collections/${cat.slug}`}
+                className="group relative rounded-2xl overflow-hidden border border-brand-border hover:border-brand-gold bg-white shadow-sm hover:shadow-xl transition-all duration-300"
+              >
+                <div className="aspect-square overflow-hidden bg-brand-surface">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-4 border-t border-brand-border/70">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-serif font-bold text-sm sm:text-lg text-brand-emerald group-hover:text-brand-gold-dark transition">
+                      {cat.name}
+                    </h3>
+                    <span className="px-2.5 py-1 rounded-full bg-brand-surface border border-brand-gold/40 text-[10px] sm:text-[11px] font-bold text-brand-emerald group-hover:bg-brand-emerald group-hover:text-brand-gold-light transition shrink-0">
+                      Shop &rarr;
+                    </span>
+                  </div>
+                  <p className="text-xs text-brand-muted mt-1.5 line-clamp-2 hidden sm:block">
+                    {cat.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Honey & Desi Ghee Grid */}
       </ScrollReveal>
       <ScrollReveal>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Sidr, Acacia, Robinia, Nuts Honey &amp; Bilona Ghee
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
-              Pure Honey &amp; Desi Ghee
-            </h2>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
+                Sidr, Acacia, Robinia, Nuts Honey &amp; Bilona Ghee
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
+                Pure Honey &amp; Desi Ghee
+              </h2>
+            </div>
+            <Link
+              href="/collections/honey"
+              className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
+            >
+              View All &rarr;
+            </Link>
           </div>
-          <Link
-            href="/collections/honey"
-            className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
-          >
-            View All &rarr;
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {honeyAndGhee.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {honeyAndGhee.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
 
-      {/* Dry Fruits & Dates Grid */}
+        {/* Dry Fruits & Dates Grid */}
       </ScrollReveal>
       <ScrollReveal>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Badam, Akhrot, Kaju, Irani Pista &amp; Saudi Dates
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
-              Dry Fruits &amp; Premium Dates
-            </h2>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
+                Badam, Akhrot, Kaju, Irani Pista &amp; Saudi Dates
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
+                Dry Fruits &amp; Premium Dates
+              </h2>
+            </div>
+            <Link
+              href="/collections/dry-fruits"
+              className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
+            >
+              View All &rarr;
+            </Link>
           </div>
-          <Link
-            href="/collections/dry-fruits"
-            className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
-          >
-            View All &rarr;
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {dryFruitsAndDates.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {dryFruitsAndDates.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
 
-      {/* Organic Foods & Seeds Grid */}
+        {/* Organic Foods & Seeds Grid */}
       </ScrollReveal>
       <ScrollReveal>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Shakkar, Gurr, Chakki Atta, Pure Oils &amp; Superfood Seeds
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
-              Organic Foods &amp; Seeds
-            </h2>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 border-b border-brand-border pb-4 gap-2">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark">
+                Shakkar, Gurr, Chakki Atta, Pure Oils &amp; Superfood Seeds
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-emerald mt-0.5">
+                Organic Foods &amp; Seeds
+              </h2>
+            </div>
+            <Link
+              href="/collections/organic-foods"
+              className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
+            >
+              View All &rarr;
+            </Link>
           </div>
-          <Link
-            href="/collections/organic-foods"
-            className="text-xs font-bold uppercase tracking-wider text-brand-emerald hover:text-brand-gold-dark shrink-0"
-          >
-            View All &rarr;
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {organicAndSeeds.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {organicAndSeeds.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
 
-      {/* Family Packages & Duo Plans */}
+        {/* Family Packages & Duo Plans */}
       </ScrollReveal>
       {packagesAndDeals.length > 0 && (
         <section className="bg-brand-surface border-y border-brand-gold/30 py-14 my-4">
@@ -305,6 +306,18 @@ export default async function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <a
+              href={STORE_CONFIG.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gold-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition"
+            >
+              <Star className="w-4 h-4 fill-current" />
+              Leave Us a Google Review
+            </a>
           </div>
         </div>
       </section>

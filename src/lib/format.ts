@@ -8,6 +8,9 @@ export const STORE_CONFIG = {
   whatsappDisplay: "+92 303 5559124",
   supportEmail:
     process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "sales@elarisnaturals.com",
+  googleReviewUrl:
+    process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
+    "https://www.google.com/search?q=Elaris+Naturals+Pakistan+reviews",
   address: "Lahore, Pakistan — Nationwide Retail & Wholesale Delivery",
   freeShippingThreshold: Number(
     process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD || 10000

@@ -189,7 +189,7 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           subtitle: "Zero Sugar-Syrup Feeding",
           caption:
             "Bees ripen rich dark-amber Beri nectar naturally and seal each honeycomb cell with pure beeswax.",
-          image: "/images/process/honey-2-comb.jpg",
+          image: "/images/process/sidr-comb-drip.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
@@ -256,21 +256,21 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
         },
         {
           stepNumber: "02",
-          title: "Mountain Apiary Collection",
+          title: "Beekeeper Harvests Light Floral Combs",
           subtitle: "100% Natural Wild Foraging",
           caption:
             "Bees gather pure Phulai blossom nectar naturally with zero artificial sugar feeding.",
-          image: "/images/process/honey-1-apiary.jpg",
+          image: "/images/process/honey-2-comb.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
         {
           stepNumber: "03",
-          title: "Light Golden Honeycomb Frames",
+          title: "Light Golden Acacia Drip",
           subtitle: "Naturally Slow to Crystallize",
           caption:
             "Mature Acacia combs yield a naturally smooth, light-golden honey loved by kids, tea drinkers, and morning warm-water routines.",
-          image: "/images/process/honey-2-comb.jpg",
+          image: "/images/process/acacia-dipper.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
@@ -280,7 +280,7 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           subtitle: "Zero Heat, Pure Floral Sweetness",
           caption:
             "Cold-extracted and gently strained so natural lightness, silky flow, and mild floral aroma stay preserved.",
-          image: "/images/process/honey-3-extract.jpg",
+          image: "/images/process/acacia-dipper.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
@@ -317,21 +317,21 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
       scenes: [
         {
           stepNumber: "01",
-          title: "Northern White Blossom Valleys",
+          title: "White Robinia Blossom Season",
           subtitle: "Safed Phoolon Ka Shehad",
           caption:
             "Harvested from pristine northern mountain valleys where white Robinia locust blossoms bloom briefly each spring.",
-          image: "/images/process/honey-1-apiary.jpg",
+          image: "/images/process/robinia-blossom.jpg",
           motion: "zoom-in",
           durationMs: 4000,
         },
         {
           stepNumber: "02",
-          title: "Delicate Capped Robinia Combs",
+          title: "Delicate White-Blossom Combs",
           subtitle: "Crystal-Clear Pale Gold Nectar",
           caption:
             "Mature combs naturally filled with soothing, pale-golden Robinia nectar — valued for its silky finish.",
-          image: "/images/process/honey-2-comb.jpg",
+          image: "/images/process/robinia-blossom.jpg",
           motion: "pan-right",
           durationMs: 4000,
         },
@@ -341,7 +341,7 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           subtitle: "Unheated Raw Harvest",
           caption:
             "Extracted cold without high heat so delicate floral notes and natural antioxidants remain untouched.",
-          image: "/images/process/honey-3-extract.jpg",
+          image: "/images/process/acacia-dipper.jpg",
           motion: "pan-left",
           durationMs: 4000,
         },
@@ -351,7 +351,7 @@ export function getProductProcessStory(product: Product): ProductProcessStory {
           subtitle: "Silky Liquid Clarity",
           caption:
             "Strained cleanly through food-grade mesh for crystal-clear golden brilliance that stays naturally liquid.",
-          image: "/images/process/honey-3-extract.jpg",
+          image: "/images/products/03-pure-robinia-honey.webp",
           motion: "zoom-in",
           durationMs: 4000,
         },

@@ -24,6 +24,7 @@ import {
   buildWhatsAppOrderUrl,
   calcDiscountPercent,
   formatPKR,
+  STORE_CONFIG,
 } from "@/lib/format";
 import type { Product, ProductReview } from "@/types/store";
 
@@ -64,7 +65,7 @@ export function ProductDetailClient({
   const [revSubmitting, setRevSubmitting] = useState(false);
 
   // Show the scroll-driven Farm-to-Jar process story ONLY ONCE per customer per product
-  const SEEN_PROCESS_KEY = "elaris_seen_process_v3";
+  const SEEN_PROCESS_KEY = "elaris_seen_process_v4";
   const [showProcessStory, setShowProcessStory] = useState(false);
   const [processChecked, setProcessChecked] = useState(false);
 
@@ -533,13 +534,24 @@ export function ProductDetailClient({
                   Average rating {product.rating.toFixed(1)} out of 5 stars
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setReviewFormOpen((o) => !o)}
-                className="px-4 py-2.5 rounded-md bg-brand-emerald text-brand-cream text-xs font-bold uppercase tracking-wider"
-              >
-                {reviewFormOpen ? "Cancel" : "Write a Review"}
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={STORE_CONFIG.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-md border border-brand-gold bg-brand-surface hover:bg-brand-gold hover:text-brand-emerald-dark text-brand-emerald text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition"
+                >
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  Rate on Google
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setReviewFormOpen((o) => !o)}
+                  className="px-4 py-2.5 rounded-md bg-brand-emerald text-brand-cream text-xs font-bold uppercase tracking-wider"
+                >
+                  {reviewFormOpen ? "Cancel" : "Write a Review"}
+                </button>
+              </div>
             </div>
 
             {reviewFormOpen && (
