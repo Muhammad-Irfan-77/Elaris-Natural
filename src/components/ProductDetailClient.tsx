@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
+  Film,
   Heart,
   MessageCircle,
   Minus,
@@ -60,6 +61,47 @@ export function ProductDetailClient({
   const [revComment, setRevComment] = useState("");
   const [revRating, setRevRating] = useState(5);
   const [revSubmitting, setRevSubmitting] = useState(false);
+
+  // Show the scroll-driven Farm-to-Jar process story ONLY ONCE per customer per product
+  const SEEN_PROCESS_KEY = "elaris_seen_process_v1";
+  const [showProcessStory, setShowProcessStory] = useState(false);
+  const [processChecked, setProcessChecked] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SEEN_PROCESS_KEY);
+      const seenList: string[] = raw ? JSON.parse(raw) : [];
+      if (!seenList.includes(product.slug)) {
+        setShowProcessStory(true);
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      } else {
+        setShowProcessStory(false);
+      }
+    } catch {
+      setShowProcessStory(true);
+    }
+    setProcessChecked(true);
+  }, [product.slug]);
+
+  const markProcessSeen = () => {
+    try {
+      const raw = localStorage.getItem(SEEN_PROCESS_KEY);
+      const seenList: string[] = raw ? JSON.parse(raw) : [];
+      if (!seenList.includes(product.slug)) {
+        localStorage.setItem(
+          SEEN_PROCESS_KEY,
+          JSON.stringify([...seenList, product.slug])
+        );
+      }
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const replayProcessStory = () => {
+    setShowProcessStory(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   useEffect(() => {
     trackRecentlyViewed(product.slug);
@@ -117,36 +159,53 @@ export function ProductDetailClient({
   };
 
   const scrollToBuyBox = () => {
+    markProcessSeen();
     const el = document.getElementById("product-buy-box");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div>
-      {/* Apple-Style Top Scroll-Driven Farm-to-Jar Product Assembly */}
-      <AppleProductScrollStory
-        product={product}
-        onSkipToBuy={scrollToBuyBox}
-      />
+      {/* Apple-Style Top Scroll-Driven Farm-to-Jar Product Assembly (Shown Once Per Customer Per Product) */}
+      {showProcessStory && (
+        <AppleProductScrollStory
+          product={product}
+          onSkipToBuy={scrollToBuyBox}
+          onComplete={markProcessSeen}
+        />
+      )}
 
       <div
         id="product-buy-box"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-10 scroll-mt-20"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 scroll-mt-20"
       >
-      <nav className="text-xs text-brand-muted mb-6 flex flex-wrap items-center gap-2">
-        <Link href="/" className="hover:text-brand-emerald">
-          Home
-        </Link>
-        <span>/</span>
-        <Link
-          href={`/collections/${product.categorySlug}`}
-          className="hover:text-brand-emerald"
-        >
-          {product.categoryName}
-        </Link>
-        <span>/</span>
-        <span className="text-brand-ink font-medium">{product.title}</span>
-      </nav>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <nav className="text-xs text-brand-muted flex flex-wrap items-center gap-2">
+          <Link href="/" className="hover:text-brand-emerald">
+            Home
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/collections/${product.categorySlug}`}
+            className="hover:text-brand-emerald"
+          >
+            {product.categoryName}
+          </Link>
+          <span>/</span>
+          <span className="text-brand-ink font-medium">{product.title}</span>
+        </nav>
+
+        {processChecked && !showProcessStory && (
+          <button
+            type="button"
+            onClick={replayProcessStory}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-surface hover:bg-brand-emerald hover:text-brand-gold-light border border-brand-gold/60 text-brand-emerald text-[11px] font-bold uppercase tracking-wider transition"
+          >
+            <Film className="w-3.5 h-3.5" />
+            Watch Making Process
+          </button>
+        )}
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Gallery */}
