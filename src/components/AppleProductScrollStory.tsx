@@ -29,6 +29,7 @@ export function AppleProductScrollStory({
 }) {
   const story = getProductProcessStory(product);
   const scenes = story.scenes;
+  const totalStages = scenes.length; // Supports 4, 6, or any N stages dynamically
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -88,32 +89,38 @@ export function AppleProductScrollStory({
     };
   }, [product.slug]);
 
-  // Continuous scroll-linked phase math (0.00 -> 1.00)
-  const s1Zoom = 1.02 + segmentProgress(p, 0, 0.36) * 0.15;
-  const s2Reveal = easeOutCubic(segmentProgress(p, 0.22, 0.42));
-  const s2Zoom = 1.13 - segmentProgress(p, 0.22, 0.62) * 0.09;
-  const s3Reveal = easeOutCubic(segmentProgress(p, 0.48, 0.66));
-  const s3Zoom = 1.02 + segmentProgress(p, 0.48, 0.84) * 0.13;
-  const s4Reveal = easeOutCubic(segmentProgress(p, 0.7, 0.92));
+  // Dynamic N-stage continuous scroll reveal math
+  const stageSpan = 1 / totalStages;
+  const finalStageIndex = totalStages - 1;
+  const finalStart = finalStageIndex * stageSpan - stageSpan * 0.25;
+  const finalEnd = Math.min(0.96, finalStart + stageSpan * 0.9);
+  const finalReveal = easeOutCubic(segmentProgress(p, finalStart, finalEnd));
 
   // Final assembled product jar 3D rise & lock-in
-  const jarScale = 0.74 + s4Reveal * 0.26;
-  const jarRotateX = (1 - s4Reveal) * 16;
-  const jarTranslateY = (1 - s4Reveal) * 60;
-  const calloutLeftX = (1 - s4Reveal) * -60;
-  const calloutRightX = (1 - s4Reveal) * 60;
+  const jarScale = 0.74 + finalReveal * 0.26;
+  const jarRotateX = (1 - finalReveal) * 16;
+  const jarTranslateY = (1 - finalReveal) * 56;
+  const calloutLeftX = (1 - finalReveal) * -60;
+  const calloutRightX = (1 - finalReveal) * 60;
 
-  const activeChapter =
-    p < 0.28 ? 0 : p < 0.54 ? 1 : p < 0.76 ? 2 : 3;
+  const activeChapter = Math.min(
+    finalStageIndex,
+    Math.floor(p * totalStages + 0.08)
+  );
   const activeScene = scenes[activeChapter] || scenes[0];
 
   const jumpToChapter = (idx: number) => {
     const el = trackRef.current;
     if (!el) return;
-    const targets = [0.02, 0.38, 0.64, 0.96];
+    const targetP =
+      idx === 0
+        ? 0.01
+        : idx === finalStageIndex
+        ? 0.97
+        : (idx + 0.45) * stageSpan;
     const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
     window.scrollTo({
-      top: el.offsetTop + targets[idx] * scrollable,
+      top: el.offsetTop + targetP * scrollable,
       behavior: "smooth",
     });
   };
@@ -121,7 +128,7 @@ export function AppleProductScrollStory({
   return (
     <section
       ref={trackRef}
-      className="relative h-[280vh] sm:h-[310vh] lg:h-[340vh] bg-[#071a0a] border-b-4 border-brand-gold"
+      className="relative h-[360vh] sm:h-[400vh] lg:h-[440vh] bg-[#071a0a] border-b-4 border-brand-gold"
     >
       {/* Full-Viewport Sticky Apple-Style Assembly Stage (100dvh safe for mobile browsers) */}
       <div className="sticky top-0 h-[100dvh] min-h-[540px] w-full overflow-hidden flex flex-col justify-between">
@@ -138,74 +145,67 @@ export function AppleProductScrollStory({
           />
         ) : (
           <>
-            {/* LAYER 1: Origin Scene (Cow in Green Pasture / Wild Apiary / Palm Oasis) */}
-            <div
-              className="absolute inset-0 will-change-transform"
-              style={{ transform: `scale(${s1Zoom.toFixed(4)})` }}
-            >
-              <img
-                src={scenes[0].image}
-                alt={scenes[0].title}
-                className="w-full h-full object-cover object-center"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(6,20,9,0.58) 0%, rgba(6,20,9,0.18) 42%, rgba(6,20,9,0.88) 100%)",
-                }}
-              />
-            </div>
+            {/* DYNAMIC BACKGROUND LAYERS (Stages 0 .. N-2): Smooth Alternating Iris & Curtain Morphs */}
+            {scenes.slice(0, finalStageIndex).map((scene, idx) => {
+              const start = idx === 0 ? 0 : idx * stageSpan - stageSpan * 0.22;
+              const revealEnd = start + stageSpan * 0.72;
+              const reveal =
+                idx === 0
+                  ? 1
+                  : easeOutCubic(segmentProgress(p, start, revealEnd));
+              const localP = segmentProgress(
+                p,
+                start,
+                Math.min(1, (idx + 1.2) * stageSpan)
+              );
+              const zoom =
+                idx % 2 === 0
+                  ? 1.02 + localP * 0.13
+                  : 1.13 - localP * 0.09;
 
-            {/* LAYER 2: Craft Scene (Smooth Circular Iris Reveal Expanding with Scroll) */}
-            <div
-              className="absolute inset-0 will-change-transform"
-              style={{
-                clipPath: `circle(${(s2Reveal * 90).toFixed(2)}% at 50% 50%)`,
-                transform: `scale(${s2Zoom.toFixed(4)})`,
-              }}
-            >
-              <img
-                src={scenes[1].image}
-                alt={scenes[1].title}
-                className="w-full h-full object-cover object-center"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(6,20,9,0.55) 0%, rgba(6,20,9,0.16) 42%, rgba(6,20,9,0.88) 100%)",
-                }}
-              />
-            </div>
+              let clipStyle: string | undefined;
+              if (idx > 0) {
+                if (idx % 2 === 1) {
+                  // Circular iris expanding smoothly from center
+                  clipStyle = `circle(${(reveal * 92).toFixed(2)}% at 50% 50%)`;
+                } else {
+                  // Smooth vertical curtain glide
+                  clipStyle = `inset(${((1 - reveal) * 100).toFixed(
+                    2
+                  )}% 0% 0% 0%)`;
+                }
+              }
 
-            {/* LAYER 3: Transformation Scene (Smooth Vertical Curtain Morph with Scroll) */}
-            <div
-              className="absolute inset-0 will-change-transform"
-              style={{
-                clipPath: `inset(${((1 - s3Reveal) * 100).toFixed(2)}% 0% 0% 0%)`,
-                transform: `scale(${s3Zoom.toFixed(4)})`,
-              }}
-            >
-              <img
-                src={scenes[2].image}
-                alt={scenes[2].title}
-                className="w-full h-full object-cover object-center"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(6,20,9,0.56) 0%, rgba(6,20,9,0.2) 42%, rgba(6,20,9,0.9) 100%)",
-                }}
-              />
-            </div>
+              return (
+                <div
+                  key={`${scene.stepNumber}-${idx}`}
+                  className="absolute inset-0 will-change-transform"
+                  style={{
+                    clipPath: clipStyle,
+                    transform: `scale(${zoom.toFixed(4)})`,
+                  }}
+                >
+                  <img
+                    src={scene.image}
+                    alt={scene.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(6,20,9,0.58) 0%, rgba(6,20,9,0.18) 42%, rgba(6,20,9,0.9) 100%)",
+                    }}
+                  />
+                </div>
+              );
+            })}
 
-            {/* LAYER 4: Luxury Emerald Studio Backdrop */}
+            {/* FINAL STAGE BACKDROP: Luxury Emerald & Gold Studio Vignette */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                opacity: s4Reveal,
+                opacity: finalReveal,
                 background:
                   "radial-gradient(circle at 50% 45%, rgba(212,160,36,0.24) 0%, rgba(12,44,17,0.92) 48%, rgba(5,18,8,0.98) 100%)",
               }}
@@ -215,7 +215,7 @@ export function AppleProductScrollStory({
 
         {/* TOP BAR: Story Eyebrow + Skip to Order Button */}
         <div className="relative z-30 flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5">
-          <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-brand-gold/50 text-brand-gold-light text-[9px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest truncate max-w-[62%]">
+          <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-brand-gold/50 text-brand-gold-light text-[9px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest truncate max-w-[65%]">
             <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span className="truncate">{story.eyebrow}</span>
           </div>
@@ -233,12 +233,12 @@ export function AppleProductScrollStory({
           </button>
         </div>
 
-        {/* MIDDLE SAFE ZONE: Stage 4 Assembled Product Showcase (Responsive on Mobile, Tablet & Desktop) */}
+        {/* MIDDLE SAFE ZONE: Final Stage Assembled Product Showcase (Responsive on All Devices) */}
         {!product.processVideoUrl && (
           <div
             className="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-6 pointer-events-none"
             style={{
-              opacity: s4Reveal,
+              opacity: finalReveal,
               transform: `translate3d(0, ${jarTranslateY.toFixed(1)}px, 0)`,
             }}
           >
@@ -264,7 +264,7 @@ export function AppleProductScrollStory({
                 ))}
               </div>
 
-              {/* Center 3D-Tilted Real Product Jar Image (Scales cleanly across 360px -> 4K) */}
+              {/* Center 3D-Tilted Real Product Jar/Pack Image */}
               <div
                 className="relative w-44 h-44 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-brand-gold shadow-[0_24px_70px_rgba(0,0,0,0.65)] bg-brand-emerald-dark will-change-transform pointer-events-auto"
                 style={{
@@ -280,7 +280,7 @@ export function AppleProductScrollStory({
                 />
                 <div className="absolute bottom-2 sm:bottom-3 inset-x-2 sm:inset-x-3 px-2.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-black/70 backdrop-blur-md border border-brand-gold/50 text-center">
                   <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-gold-light">
-                    Ready for Your Table
+                    Sealed &amp; Ready
                   </p>
                   <p className="text-[11px] sm:text-xs font-extrabold text-white truncate">
                     Starting {formatPKR(product.price)}
@@ -325,15 +325,15 @@ export function AppleProductScrollStory({
           </div>
         )}
 
-        {/* BOTTOM SAFE ZONE: Editorial Typography + 4-Stage Scroll Progress */}
+        {/* BOTTOM SAFE ZONE: Editorial Typography + Dynamic 6-Stage Scroll Progress */}
         <div className="relative z-30 px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6 space-y-3 sm:space-y-4">
           <div className="max-w-3xl mx-auto text-center pointer-events-none">
             <p className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] sm:tracking-[0.26em] text-brand-gold-light drop-shadow">
-              Stage {activeScene.stepNumber} of 0{scenes.length} •{" "}
+              Stage {activeScene.stepNumber} of 0{totalStages} •{" "}
               {activeScene.subtitle}
             </p>
             <h2 className="font-serif text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-1 leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
-              {activeChapter === 3
+              {activeChapter === finalStageIndex
                 ? product.title.split("|")[0].trim()
                 : activeScene.title}
             </h2>
@@ -342,11 +342,16 @@ export function AppleProductScrollStory({
             </p>
           </div>
 
-          <div className="max-w-2xl mx-auto">
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+          <div className="max-w-3xl mx-auto">
+            <div
+              className="grid gap-1.5 sm:gap-2 mb-1.5 sm:mb-2"
+              style={{
+                gridTemplateColumns: `repeat(${totalStages}, minmax(0, 1fr))`,
+              }}
+            >
               {scenes.map((scene, idx) => {
-                const segStart = idx * 0.25;
-                const segEnd = (idx + 1) * 0.25;
+                const segStart = idx * stageSpan;
+                const segEnd = (idx + 1) * stageSpan;
                 const fill = Math.round(
                   segmentProgress(p, segStart, segEnd) * 100
                 );
@@ -366,7 +371,7 @@ export function AppleProductScrollStory({
                       />
                     </div>
                     <span
-                      className={`hidden sm:block text-[10px] mt-1 truncate font-semibold transition ${
+                      className={`hidden md:block text-[10px] mt-1 truncate font-semibold transition ${
                         isCurrent
                           ? "text-brand-gold-light"
                           : "text-white/60 group-hover:text-white/95"
@@ -383,7 +388,7 @@ export function AppleProductScrollStory({
               <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.22em] text-brand-gold-light/90 flex items-center gap-1.5">
                 {p < 0.9 ? (
                   <>
-                    Scroll Down to Watch Process
+                    Scroll Down to Watch Complete Process
                     <ArrowDown className="w-3 h-3 animate-bounce" />
                   </>
                 ) : (
